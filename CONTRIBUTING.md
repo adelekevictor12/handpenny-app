@@ -1,10 +1,10 @@
 # Contributing
 
-Thank you for helping. This repository has the web app and the documentation. It is the part of Handsel that people see first, so plain words matter here as much as code.
+Thank you for helping. This repository has the web app and the documentation. It is the part of Handpenny that people see first, so plain words matter here as much as code.
 
 ## Find something to do
 
-Look at the [open issues](https://github.com/adelekevictor12/handsel-app/issues). Each one says what to change, how to tell that it is done, and how hard it is. Comment on the one you want, and wait to be assigned before you start. In a Stellar Wave, apply through [Drips Wave](https://www.drips.network/wave) instead.
+Look at the [open issues](https://github.com/adelekevictor12/handpenny-app/issues). Each one says what to change, how to tell that it is done, and how hard it is. Comment on the one you want, and wait to be assigned before you start. In a Stellar Wave, apply through [Drips Wave](https://www.drips.network/wave) instead.
 
 If you have an idea that is not listed, open an issue first. Anything that sends an owner's limits or keys away from the browser will be declined, and so will a server that the site cannot work without.
 
@@ -13,8 +13,8 @@ If you have an idea that is not listed, open an issue first. Anything that sends
 You need [Node](https://nodejs.org) 22.18 or later.
 
 ```sh
-git clone https://github.com/adelekevictor12/handsel-app
-cd handsel-app
+git clone https://github.com/adelekevictor12/handpenny-app
+cd handpenny-app
 npm ci
 npm run dev
 ```

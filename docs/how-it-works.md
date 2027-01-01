@@ -59,7 +59,7 @@ If one of these is wrong, nothing happens at all. If they are all right, the bar
 
 | | |
 |---|---|
-| Ben gets at once | 32.5 XLM, the handsel |
+| Ben gets at once | 32.5 XLM, the handpenny |
 | The contract holds | 97.5 XLM |
 | The chairs are due | 14 days from now |
 
@@ -85,4 +85,4 @@ Fees for one bargain on testnet, on 1 January 2027:
 | Say that it is delivered | seller | 0.0094 |
 | Accept | buyer | 0.0008 |
 
-That includes rent for what is stored on the chain. Handsel itself takes nothing.
+That includes rent for what is stored on the chain. Handpenny itself takes nothing.

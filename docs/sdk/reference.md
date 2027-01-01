@@ -1,11 +1,11 @@
 # SDK reference
 
-Everything is exported from `@handsel/sdk`. Types are included.
+Everything is exported from `@handpenny/sdk`. Types are included.
 
 ```ts
-import { Handsel, TESTNET } from "@handsel/sdk";
+import { Handpenny, TESTNET } from "@handpenny/sdk";
 
-const handsel = new Handsel(TESTNET);
+const handpenny = new Handpenny(TESTNET);
 ```
 
 `TESTNET` has the contract's address, the RPC server and the block explorer. To use your own deployment, pass an object with the same fields:
@@ -34,7 +34,7 @@ interface AuthSigner extends Signer {
 }
 ```
 
-`keypairSigner(keypair)` makes one from a `Keypair` of `@stellar/stellar-sdk`. [signers.ts](https://github.com/adelekevictor12/handsel-app/blob/main/src/lib/signers.ts) in the web app makes one from the Varial wallet.
+`keypairSigner(keypair)` makes one from a `Keypair` of `@stellar/stellar-sdk`. [signers.ts](https://github.com/adelekevictor12/handpenny-app/blob/main/src/lib/signers.ts) in the web app makes one from the Varial wallet.
 
 ## Limits
 
@@ -67,10 +67,10 @@ const authority = Authority.grant(secret, { price: 1250, deposit: 25, days: 18 }
 
 | | |
 |---|---|
-| `handsel.offer(agent, terms, authority, expiresLedger)` | Sign an offer. Sends nothing |
-| `handsel.check(offer)` | Read both mandates and check the offer against them. Returns who signed it and when it runs out |
-| `handsel.rehearse(taker, offer, authority)` | Ask the contract if it would strike this. Sends nothing, costs nothing. `taker` is an address |
-| `handsel.strike(taker, offer, authority)` | Strike it. Returns `{ id, hash, ledger, fee }`. `taker` signs and pays the fee |
+| `handpenny.offer(agent, terms, authority, expiresLedger)` | Sign an offer. Sends nothing |
+| `handpenny.check(offer)` | Read both mandates and check the offer against them. Returns who signed it and when it runs out |
+| `handpenny.rehearse(taker, offer, authority)` | Ask the contract if it would strike this. Sends nothing, costs nothing. `taker` is an address |
+| `handpenny.strike(taker, offer, authority)` | Strike it. Returns `{ id, hash, ledger, fee }`. `taker` signs and pays the fee |
 | `encodeOffer(offer)`, `decodeOffer(text)` | An offer as one line of text, and back. Decoding does not check the signature |
 | `readOffer(offer, where)` | Check the signature only |
 | `checkOffer(offer, context)` | What `check` does, for when you already have the mandates |
@@ -80,8 +80,8 @@ const authority = Authority.grant(secret, { price: 1250, deposit: 25, days: 18 }
 `expiresLedger` is a ledger number. A ledger closes about every five seconds, so this makes an offer that is good for ten minutes:
 
 ```ts
-const { ledger } = await handsel.clock();
-await handsel.offer(agent, terms, authority, ledger + 120);
+const { ledger } = await handpenny.clock();
+await handpenny.offer(agent, terms, authority, ledger + 120);
 ```
 
 An encoded offer is a version byte, the three slips, and the signed authorization as XDR, in base64url. It has everything in it that the other side needs.
@@ -92,15 +92,15 @@ Each of these sends a transaction, waits until it is in a ledger, and returns `{
 
 | | Who | |
 |---|---|---|
-| `handsel.approve(owner, token, amount, until)` | buyer | Let the contract take up to `amount` when a bargain is struck. Zero switches it off. `until` is `{ ...clock, expiresAt }` |
-| `handsel.open(owner, mandate)` | either | Open a mandate. Returns its `id` as well |
-| `handsel.revoke(owner, id)` | either | Close a mandate, and every offer signed under it |
-| `handsel.deliver(seller, id, evidence)` | seller | The goods have arrived. `evidence` is a hash |
-| `handsel.accept(buyer, id)` | buyer | Pay the balance |
-| `handsel.object(buyer, id, reason)` | buyer | Stop the clock. `reason` is a hash |
-| `handsel.claim(anyone, id)` | anyone | Pay the seller when the time to object is over |
-| `handsel.reclaim(buyer, id)` | buyer | Take the balance back after the due date |
-| `handsel.arbitrate(arbiter, id, toSeller)` | arbiter | Split the balance after an objection |
+| `handpenny.approve(owner, token, amount, until)` | buyer | Let the contract take up to `amount` when a bargain is struck. Zero switches it off. `until` is `{ ...clock, expiresAt }` |
+| `handpenny.open(owner, mandate)` | either | Open a mandate. Returns its `id` as well |
+| `handpenny.revoke(owner, id)` | either | Close a mandate, and every offer signed under it |
+| `handpenny.deliver(seller, id, evidence)` | seller | The goods have arrived. `evidence` is a hash |
+| `handpenny.accept(buyer, id)` | buyer | Pay the balance |
+| `handpenny.object(buyer, id, reason)` | buyer | Stop the clock. `reason` is a hash |
+| `handpenny.claim(anyone, id)` | anyone | Pay the seller when the time to object is over |
+| `handpenny.reclaim(buyer, id)` | buyer | Take the balance back after the due date |
+| `handpenny.arbitrate(arbiter, id, toSeller)` | arbiter | Split the balance after an objection |
 
 `open` takes:
 
@@ -126,10 +126,10 @@ Each of these sends a transaction, waits until it is in a ledger, and returns `{
 One owner signs and the other agrees:
 
 ```ts
-const proposal = await handsel.proposeSplit(ada, id, 60_0000000n, ledger + 1000);
+const proposal = await handpenny.proposeSplit(ada, id, 60_0000000n, ledger + 1000);
 const text = encodeSettlement(proposal); // send this to Ben
 
-await handsel.settle(ben, decodeSettlement(text));
+await handpenny.settle(ben, decodeSettlement(text));
 ```
 
 `toSeller` is what the seller gets out of the balance. The rest goes back to the buyer. `readSettlement(proposal, where)` checks the signature and says who proposed it.
@@ -140,16 +140,16 @@ None of these needs a key.
 
 | | |
 |---|---|
-| `handsel.mandate(id)`, `handsel.bargain(id)` | One, or `undefined` |
-| `handsel.mandates(ids)`, `handsel.bargains(ids)` | Many at once. Numbers that do not exist are left out |
-| `handsel.counts()` | `{ mandates, bargains }`. Numbers start at 1, so this is also the latest of each |
-| `handsel.clock()` | `{ ledger, now }`, the network's own idea of the time |
-| `handsel.token(address)` | `{ address, symbol, decimals }` |
-| `handsel.balance(token, owner)`, `handsel.allowance(token, owner)` | In token units |
+| `handpenny.mandate(id)`, `handpenny.bargain(id)` | One, or `undefined` |
+| `handpenny.mandates(ids)`, `handpenny.bargains(ids)` | Many at once. Numbers that do not exist are left out |
+| `handpenny.counts()` | `{ mandates, bargains }`. Numbers start at 1, so this is also the latest of each |
+| `handpenny.clock()` | `{ ledger, now }`, the network's own idea of the time |
+| `handpenny.token(address)` | `{ address, symbol, decimals }` |
+| `handpenny.balance(token, owner)`, `handpenny.allowance(token, owner)` | In token units |
 | `isOpen(bargain)` | `true` while money is still held |
 | `sameTable(a, b)` | `true` if two mandates can meet |
 
-`handsel.fund(address)` gives an account 10,000 test XLM from Friendbot. It only works on the test network.
+`handpenny.fund(address)` gives an account 10,000 test XLM from Friendbot. It only works on the test network.
 
 ## Money and text
 
@@ -163,7 +163,7 @@ None of these needs a key.
 
 ## The bare scheme
 
-If you want sealed limits for something else, these know nothing about Handsel's contract:
+If you want sealed limits for something else, these know nothing about Handpenny's contract:
 
 | | |
 |---|---|
@@ -172,7 +172,7 @@ If you want sealed limits for something else, these know nothing about Handsel's
 | `weaken(side, slip, from, to, max)` | The slip for an easier value, without the seed |
 | `holds(side, seal, slip, value, max)` | The check the contract makes |
 
-The same check in Rust is a small crate of its own: [`crates/seal`](https://github.com/adelekevictor12/handsel-contracts/tree/main/crates/seal).
+The same check in Rust is a small crate of its own: [`crates/seal`](https://github.com/adelekevictor12/handpenny-contracts/tree/main/crates/seal).
 
 ## Errors
 

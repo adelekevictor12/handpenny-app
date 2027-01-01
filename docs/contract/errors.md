@@ -14,7 +14,7 @@ Numbers never change their meaning. New errors get new numbers.
 | 2 | `NoSuchBargain` | There is no bargain with that number. | The same |
 | 3 | `BadStep` | The price step must be more than zero and not enormous. | Ten thousand steps have to fit in an `i128` |
 | 4 | `BadInspection` | The inspection time must be between 1 minute and 30 days. | It is in seconds: 60 to 2,592,000 |
-| 5 | `BadExpiry` | The mandate must end in the future and within 90 days. | Use the ledger's clock, not your computer's. `handsel.clock()` has it |
+| 5 | `BadExpiry` | The mandate must end in the future and within 90 days. | Use the ledger's clock, not your computer's. `handpenny.clock()` has it |
 | 6 | `SameParty` | The two sides must be different people with different agents. | An owner cannot be their own arbiter either |
 | 7 | `WrongSide` | One mandate must be for buying and the other for selling. | `terms.buy` and `terms.sell` may be the wrong way round |
 | 8 | `MandateClosed` | One of the mandates was already used or revoked. | A mandate is good for one bargain. Open a new one |
@@ -58,7 +58,7 @@ An agent that uses the SDK never gets this far. Its `Authority` has no slip for 
 | You see | What it means |
 |---|---|
 | `Error(Auth, InvalidAction)` | A signature is missing, or it is for other terms |
-| `Error(Contract, #10)` with the token's address next to it | The error comes from the token, not from Handsel. In the standard token contract, 10 means that the balance is too small |
+| `Error(Contract, #10)` with the token's address next to it | The error comes from the token, not from Handpenny. In the standard token contract, 10 means that the balance is too small |
 | The transaction never arrives | The network was busy. The SDK tries again by itself before it gives up with `TxFailed` |
 
 ## Events
@@ -80,7 +80,7 @@ Watch them from the command line:
 
 ```sh
 stellar events --network testnet --start-ledger 6550300 --count 5 \
-  --id CCSCUVQEPUNKKOGD7CQ4FZY7WLVAZZBL7CDADJMDEHTH4DPRPIQ2WG3Y
+  --id CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X
 ```
 
-An RPC server only keeps events for about a week, so use a recent ledger number. `handsel.clock()` tells you the latest one. To see older things, read the mandates and bargains themselves. They hold everything that the events say, except `to_buyer`.
+An RPC server only keeps events for about a week, so use a recent ledger number. `handpenny.clock()` tells you the latest one. To see older things, read the mandates and bargains themselves. They hold everything that the events say, except `to_buyer`.

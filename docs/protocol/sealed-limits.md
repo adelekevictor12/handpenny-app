@@ -1,6 +1,6 @@
 # Sealed limits
 
-The contract has to answer one question: *is this price inside that limit?* And it has to do so without anybody learning the limit. Handsel does it with a chain of hashes.
+The contract has to answer one question: *is this price inside that limit?* And it has to do so without anybody learning the limit. Handpenny does it with a chain of hashes.
 
 ![A buyer's sealed limit as a chain of hashes](../assets/walk.svg)
 
@@ -112,7 +112,7 @@ slip 7cd42b5d4f2945352b5150067c2574710c0efad2468697285c6f930ceee7b79f
 130.1 XLM: False
 ```
 
-To test a client in another language, [`vectors/seal.json`](https://github.com/adelekevictor12/handsel-contracts/blob/main/vectors/seal.json) has examples that the contract and the SDK are both tested against.
+To test a client in another language, [`vectors/seal.json`](https://github.com/adelekevictor12/handpenny-contracts/blob/main/vectors/seal.json) has examples that the contract and the SDK are both tested against.
 
 ## Where the idea comes from
 

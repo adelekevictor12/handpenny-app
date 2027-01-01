@@ -4,7 +4,7 @@
 
 ## Reporting a problem
 
-Please do not open a public issue. Use [private reporting](https://github.com/adelekevictor12/handsel-app/security/advisories/new) on GitHub, which only the maintainers can read. Say what an attacker could do, and how to repeat it.
+Please do not open a public issue. Use [private reporting](https://github.com/adelekevictor12/handpenny-app/security/advisories/new) on GitHub, which only the maintainers can read. Say what an attacker could do, and how to repeat it.
 
 You will get an answer within three days. Once there is a fix, it is published with credit to you, unless you would rather not be named. There is no paid bounty.
 
@@ -18,7 +18,7 @@ You will get an answer within three days. Once there is a fix, it is published w
 | A page that shows a mandate, an offer or a bargain differently from what is on the chain | The RPC server or the block explorer being down |
 | A dependency that is known to be unsafe and can be reached | A scanner's report without a way to use it |
 
-Problems in the contract belong in [handsel-contracts](https://github.com/adelekevictor12/handsel-contracts/security/advisories/new), and problems in the SDK or the agent in [handsel-agent](https://github.com/adelekevictor12/handsel-agent/security/advisories/new).
+Problems in the contract belong in [handpenny-contracts](https://github.com/adelekevictor12/handpenny-contracts/security/advisories/new), and problems in the SDK or the agent in [handpenny-agent](https://github.com/adelekevictor12/handpenny-agent/security/advisories/new).
 
 ## What the site keeps, and where
 

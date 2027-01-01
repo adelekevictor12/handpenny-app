@@ -25,7 +25,7 @@ The buyer never sees your limits. They do not see that you have moved closer to 
 Buyers' agents have to find yours. If you have a server, or a tunnel to your own computer, this is one command:
 
 ```sh
-handsel serve --seat seller-43.json --port 8787
+handpenny serve --seat seller-43.json --port 8787
 ```
 
 Anyone who has a mandate for the same table can then send their agent to haggle with yours. [Run one](../agent/run.md) has the details, and the [HTTP API](../agent/http.md) says exactly what goes over the wire.

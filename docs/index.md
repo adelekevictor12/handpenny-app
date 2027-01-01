@@ -1,14 +1,14 @@
 # Introduction
 
-Handsel lets an AI agent haggle for you without knowing how far you would go.
+Handpenny lets an AI agent haggle for you without knowing how far you would go.
 
 You seal your limits in a contract on [Stellar](https://stellar.org): the most you would pay, the most you would pay up front, the longest you would wait. The contract can check an offer against a sealed limit, but nobody can read the limit. Not the seller, not someone watching the chain, and not your own agent.
 
-Then your agent and the other side's agent haggle. When they agree, the contract strikes the bargain, pays the deposit to the seller and holds the rest until the goods arrive. That first payment at the handshake has an old name in English. It is called a *handsel*.
+Then your agent and the other side's agent haggle. When they agree, the contract strikes the bargain, pays the deposit to the seller and holds the rest until the goods arrive. That first payment is the *handpenny*. In Sweden it is still called *handpenning*, a hand penny.
 
-[Try it with play money](https://adelekevictor12.github.io/handsel-app/). It takes about a minute, and needs no wallet. Or watch it, which takes three:
+[Try it with play money](https://adelekevictor12.github.io/handpenny-app/). It takes about a minute, and needs no wallet. Or watch it, which takes three:
 
-[![Two agents haggling over 40 chairs. Watch the film.](assets/film.jpg)](https://adelekevictor12.github.io/handsel-app/demo.mp4)
+[![Two agents haggling over 40 chairs. Watch the film.](assets/film.jpg)](https://adelekevictor12.github.io/handpenny-app/demo.mp4)
 
 This is how the parts fit together:
 
@@ -24,7 +24,7 @@ But a language model can be talked into things, and it is bad at keeping a secre
 - In [1,296 negotiations between nine models](https://aisel.aisnet.org/icis2026/translated/translated/170/), agents often went past their budget and did not walk away from bad deals.
 - In [our own test](agent/models.md#what-happens-when-you-tell-it-your-limits), a small model that was told its owner's limits gave one away in 23 of 60 talks, and closed a deal past one in 41.
 
-You can ask a model to keep a secret. You cannot make it. So Handsel does not tell it the secret, and does not rely on it to say no.
+You can ask a model to keep a secret. You cannot make it. So Handpenny does not tell it the secret, and does not rely on it to say no.
 
 ## What you get
 
@@ -40,8 +40,8 @@ Version 0.1, on Stellar's test network. **It has not been audited. Use play mone
 
 | | |
 |---|---|
-| Contract | [`CCSCUVQEPUNKKOGD7CQ4FZY7WLVAZZBL7CDADJMDEHTH4DPRPIQ2WG3Y`](https://stellar.expert/explorer/testnet/contract/CCSCUVQEPUNKKOGD7CQ4FZY7WLVAZZBL7CDADJMDEHTH4DPRPIQ2WG3Y) |
-| Source | [handsel-contracts](https://github.com/adelekevictor12/handsel-contracts), [handsel-agent](https://github.com/adelekevictor12/handsel-agent), [handsel-app](https://github.com/adelekevictor12/handsel-app) |
+| Contract | [`CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X`](https://stellar.expert/explorer/testnet/contract/CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X) |
+| Source | [handpenny-contracts](https://github.com/adelekevictor12/handpenny-contracts), [handpenny-agent](https://github.com/adelekevictor12/handpenny-agent), [handpenny-app](https://github.com/adelekevictor12/handpenny-app) |
 | Licence | MIT |
 
 ## Where to go next

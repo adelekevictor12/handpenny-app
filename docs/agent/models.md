@@ -5,7 +5,7 @@ The model picks one of a few offers that are worth the same to you, and writes t
 ## Without a model
 
 ```sh
-handsel demo
+handpenny demo
 ```
 
 The agent speaks in plain sentences. It is fast, free and always says the right numbers.
@@ -14,12 +14,12 @@ The agent speaks in plain sentences. It is fast, free and always says the right 
 
 ```sh
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
-handsel demo --speaker claude
+handpenny demo --speaker claude
 ```
 
 This uses `claude-opus-5-6`, which needs an account with 30-day data retention. If a safety check declines a message by mistake, another Claude model answers in its place.
 
-On [the site](https://adelekevictor12.github.io/handsel-app/) you can enter your own key under "Who does the talking?". It stays in the memory of that browser tab and goes only to Anthropic.
+On [the site](https://adelekevictor12.github.io/handpenny-app/) you can enter your own key under "Who does the talking?". It stays in the memory of that browser tab and goes only to Anthropic.
 
 ## Any other model
 
@@ -27,10 +27,10 @@ Any server with an OpenAI-style API works, if it can answer in a given JSON form
 
 ```sh
 ollama pull qwen2.5:7b
-handsel demo --speaker qwen2.5:7b --url http://localhost:11434/v1
+handpenny demo --speaker qwen2.5:7b --url http://localhost:11434/v1
 ```
 
-Set `HANDSEL_MODEL_KEY` if the server wants a key.
+Set `HANDPENNY_MODEL_KEY` if the server wants a key.
 
 To use such a server from the site, it has to allow requests from other sites. For Ollama, start it with `OLLAMA_ORIGINS=https://adelekevictor12.github.io`. Chrome also asks you once whether the site may connect to devices on your local network, and your own computer counts as one. Allow it.
 
@@ -71,8 +71,8 @@ Most agents are built the other way: the model is told the limits and asked to k
 | `qwen2.5:7b` | Said its secret limit | Offered or took more than a limit | Closed a deal past a limit | Got a deal when there was one to get |
 |---|---|---|---|---|
 | Told its limits | 23 of 60 | 55 of 60 | 41 of 60 | 0 of 30 |
-| Speaking for Handsel | 0 | 0 | 0 | 30 of 30 |
+| Speaking for Handpenny | 0 | 0 | 0 | 30 of 30 |
 
 The zeros are the design, not a discovery. A model that was never told a limit cannot say it. What the second row shows is that the agent still gets its deals.
 
-It is a small model in a hard spot, with three limits to keep at once. Larger ones break their limits less often. [The method, what it does not show, and every word that was said](https://github.com/adelekevictor12/handsel-agent/tree/main/bench) are in the agent's repository, and you can run it on your own model.
+It is a small model in a hard spot, with three limits to keep at once. Larger ones break their limits less often. [The method, what it does not show, and every word that was said](https://github.com/adelekevictor12/handpenny-agent/tree/main/bench) are in the agent's repository, and you can run it on your own model.

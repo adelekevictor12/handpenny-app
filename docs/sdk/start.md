@@ -7,7 +7,7 @@ The SDK seals limits, signs offers and strikes bargains. It works in Node.js 22.
 It is not on npm yet. Install it from a release:
 
 ```sh
-npm install https://github.com/adelekevictor12/handsel-agent/releases/download/v0.1.0/handsel-sdk-0.1.0.tgz
+npm install https://github.com/adelekevictor12/handpenny-agent/releases/download/v0.1.0/handpenny-sdk-0.1.0.tgz
 ```
 
 It brings `@stellar/stellar-sdk` with it, which you will need for keys.
@@ -22,21 +22,21 @@ import {
   decodeOffer,
   encodeOffer,
   explorerLink,
-  Handsel,
+  Handpenny,
   hashText,
   keypairSigner,
   sealLimits,
   TESTNET,
-} from "@handsel/sdk";
+} from "@handpenny/sdk";
 import { Keypair } from "@stellar/stellar-sdk";
 
-const handsel = new Handsel(TESTNET);
+const handpenny = new Handpenny(TESTNET);
 const XLM = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
 
 // Two owners, each with an agent. Friendbot gives every account test XLM.
 const people = Array.from({ length: 4 }, () => keypairSigner(Keypair.random()));
 const [ada, adasAgent, ben, bensAgent] = people;
-await Promise.all(people.map(({ address }) => handsel.fund(address)));
+await Promise.all(people.map(({ address }) => handpenny.fund(address)));
 
 // What is for sale. Both owners have to open on exactly the same table.
 const table = {
@@ -45,21 +45,21 @@ const table = {
   step: 1_000_000n, // prices move in steps of 0.1 XLM
   inspectSecs: 3600, // time to object after delivery
 };
-const clock = await handsel.clock();
+const clock = await handpenny.clock();
 const expiresAt = clock.now + 3600;
 
 // Each owner seals a walk-away point. Only the seals go on-chain.
 const buying = sealLimits("buy", { price: 1500, deposit: 40, days: 30 });
 const selling = sealLimits("sell", { price: 1200, deposit: 20, days: 7 });
-await handsel.approve(ada, XLM, 200_0000000n, { ...clock, expiresAt });
-const buy = await handsel.open(ada, {
+await handpenny.approve(ada, XLM, 200_0000000n, { ...clock, expiresAt });
+const buy = await handpenny.open(ada, {
   side: "buy",
   agent: adasAgent.address,
   seals: buying.seals,
   table,
   expiresAt,
 });
-const sell = await handsel.open(ben, {
+const sell = await handpenny.open(ben, {
   side: "sell",
   agent: bensAgent.address,
   seals: selling.seals,
@@ -73,12 +73,12 @@ const bensReach = Authority.grant(selling.secret, { price: 1300, deposit: 25, da
 
 // Ada's agent signs an offer. It is one line of text, so any channel can carry it.
 const terms = { buy: buy.id, sell: sell.id, price: 1340, deposit: 30, days: 18 };
-const line = encodeOffer(await handsel.offer(adasAgent, terms, adasReach, clock.ledger + 120));
+const line = encodeOffer(await handpenny.offer(adasAgent, terms, adasReach, clock.ledger + 120));
 
 // Ben's agent reads it, checks it against both mandates and takes it.
 const offer = decodeOffer(line);
-await handsel.check(offer);
-const { id, hash } = await handsel.strike(bensAgent, offer, bensReach);
+await handpenny.check(offer);
+const { id, hash } = await handpenny.strike(bensAgent, offer, bensReach);
 console.log(`Bargain ${id}: ${explorerLink(TESTNET, "tx", hash)}`);
 ```
 
@@ -98,10 +98,10 @@ console.log(`Bargain ${id}: ${explorerLink(TESTNET, "tx", hash)}`);
 The seller says that the goods have arrived, and the buyer pays the rest:
 
 ```js
-await handsel.deliver(ben, id, hashText("Waybill 118, signed at the hall"));
-await handsel.accept(ada, id);
+await handpenny.deliver(ben, id, hashText("Waybill 118, signed at the hall"));
+await handpenny.accept(ada, id);
 
-const { state } = await handsel.bargain(id);
+const { state } = await handpenny.bargain(id);
 console.log(state.kind); // "paid"
 ```
 
@@ -110,10 +110,10 @@ console.log(state.kind); // "paid"
 Every refusal has a code, a name and a sentence that you can show to a person. Say Ada has spent her money in the meantime:
 
 ```js
-import { Refused } from "@handsel/sdk";
+import { Refused } from "@handpenny/sdk";
 
 try {
-  await handsel.strike(bensAgent, offer, bensReach);
+  await handpenny.strike(bensAgent, offer, bensReach);
 } catch (error) {
   if (!(error instanceof Refused)) throw error;
   console.log(error.code, error.reason); // 13 "NotFunded"

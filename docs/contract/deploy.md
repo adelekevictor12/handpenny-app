@@ -9,16 +9,16 @@ The contract that runs on testnet was built by GitHub, from a commit that everyb
 **Ask GitHub.** Download the code from the network and ask GitHub where it came from. You need [stellar-cli](https://developers.stellar.org/docs/tools/cli) and [gh](https://cli.github.com).
 
 ```sh
-stellar contract fetch --network testnet --out-file handsel.wasm \
-  --id CCSCUVQEPUNKKOGD7CQ4FZY7WLVAZZBL7CDADJMDEHTH4DPRPIQ2WG3Y
-gh attestation verify handsel.wasm --repo adelekevictor12/handsel-contracts
+stellar contract fetch --network testnet --out-file handpenny.wasm \
+  --id CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X
+gh attestation verify handpenny.wasm --repo adelekevictor12/handpenny-contracts
 ```
 
 **Build it yourself.** You need Docker.
 
 ```sh
-git clone https://github.com/adelekevictor12/handsel-contracts
-cd handsel-contracts
+git clone https://github.com/adelekevictor12/handpenny-contracts
+cd handpenny-contracts
 scripts/build.sh
 scripts/compare.sh testnet
 ```
@@ -38,8 +38,8 @@ This builds the contract, creates a testnet account called `my-name` with free t
 To deploy the exact bytes of a release, give it the file:
 
 ```sh
-gh release download v0.1.0 --repo adelekevictor12/handsel-contracts --pattern handsel.wasm
-scripts/deploy.sh testnet my-name handsel.wasm
+gh release download v0.1.0 --repo adelekevictor12/handpenny-contracts --pattern handpenny.wasm
+scripts/deploy.sh testnet my-name handpenny.wasm
 ```
 
 ## Use it
@@ -48,8 +48,8 @@ The address is in two places. Change both.
 
 | | |
 |---|---|
-| `packages/sdk/src/network.ts` in [handsel-agent](https://github.com/adelekevictor12/handsel-agent) | `TESTNET.contract`. The SDK and the agent read it from there. In your own code you can pass another `Network` to `new Handsel(…)` instead |
-| `src/lib/links.ts` in [handsel-app](https://github.com/adelekevictor12/handsel-app) | `CONTRACT`, for the links on the home page. A test fails if the two are not the same |
+| `packages/sdk/src/network.ts` in [handpenny-agent](https://github.com/adelekevictor12/handpenny-agent) | `TESTNET.contract`. The SDK and the agent read it from there. In your own code you can pass another `Network` to `new Handpenny(…)` instead |
+| `src/lib/links.ts` in [handpenny-app](https://github.com/adelekevictor12/handpenny-app) | `CONTRACT`, for the links on the home page. A test fails if the two are not the same |
 
 Mandates and bargains live in one contract. Two people can only meet if they use the same one.
 
@@ -61,7 +61,7 @@ Stellar charges rent for everything that is stored. Users pay for their own mand
 scripts/keep-alive.sh testnet my-name 120
 ```
 
-That pays 120 days ahead, which costs about 60 test XLM. A [workflow](https://github.com/adelekevictor12/handsel-contracts/blob/main/.github/workflows/rent.yml) does it twice a month for the contract on testnet.
+That pays 120 days ahead, which costs about 60 test XLM. A [workflow](https://github.com/adelekevictor12/handpenny-contracts/blob/main/.github/workflows/rent.yml) does it twice a month for the contract on testnet.
 
 If nobody pays, nothing is lost. The contract is put away, and the next person who uses it pays to bring it back.
 

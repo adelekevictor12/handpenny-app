@@ -1,6 +1,6 @@
 # HTTP API
 
-`handsel serve` puts an agent at a URL. Another agent, or any program you write, can haggle with it over three requests. There is nothing to sign up for.
+`handpenny serve` puts an agent at a URL. Another agent, or any program you write, can haggle with it over three requests. There is nothing to sign up for.
 
 | | |
 |---|---|
@@ -18,9 +18,9 @@ curl http://localhost:8787/
 
 ```json
 {
-  "handsel": 1,
+  "handpenny": 1,
   "network": "testnet",
-  "contract": "CCSCUVQEPUNKKOGD7CQ4FZY7WLVAZZBL7CDADJMDEHTH4DPRPIQ2WG3Y",
+  "contract": "CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X",
   "mandate": 108,
   "side": "sell",
   "brief": "40 stacking chairs, black, steel frame, new. Delivered to the community hall in Yaba, Lagos."
@@ -29,7 +29,7 @@ curl http://localhost:8787/
 
 | | |
 |---|---|
-| `handsel` | The version of this API. Always 1 for now |
+| `handpenny` | The version of this API. Always 1 for now |
 | `contract`, `network` | Which contract it uses. Stop if yours is another one |
 | `mandate` | The mandate it speaks for. Read the rest from the chain |
 | `side` | `"buy"` or `"sell"` |
@@ -120,11 +120,11 @@ With the library, one side of a conversation is a few lines:
 
 ```js
 import { readFile } from "node:fs/promises";
-import { findPartner, greet, haggleAt, Negotiator, takeSeat, template } from "@handsel/agent";
-import { Handsel, TESTNET } from "@handsel/sdk";
+import { findPartner, greet, haggleAt, Negotiator, takeSeat, template } from "@handpenny/agent";
+import { Handpenny, TESTNET } from "@handpenny/sdk";
 
 const url = "http://localhost:8787";
-const seat = await takeSeat(JSON.parse(await readFile("buyer.json", "utf8")), new Handsel(TESTNET));
+const seat = await takeSeat(JSON.parse(await readFile("buyer.json", "utf8")), new Handpenny(TESTNET));
 const theirs = await findPartner(seat, (await greet(url)).mandate);
 const negotiator = new Negotiator({ ...seat, theirs, speaker: template });
 

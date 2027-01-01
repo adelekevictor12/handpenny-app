@@ -1,10 +1,10 @@
 # Instructions for coding agents
 
-This file is a complete brief for an AI agent (or a person) working on this repository. For what the contract does, read [SPEC.md](https://github.com/adelekevictor12/handsel-contracts/blob/main/SPEC.md) in `handsel-contracts`. For the SDK and the agent, read `AGENTS.md` in [handsel-agent](https://github.com/adelekevictor12/handsel-agent). Where they disagree, `SPEC.md` is right.
+This file is a complete brief for an AI agent (or a person) working on this repository. For what the contract does, read [SPEC.md](https://github.com/adelekevictor12/handpenny-contracts/blob/main/SPEC.md) in `handpenny-contracts`. For the SDK and the agent, read `AGENTS.md` in [handpenny-agent](https://github.com/adelekevictor12/handpenny-agent). Where they disagree, `SPEC.md` is right.
 
 ## Your role
 
-You maintain the website of Handsel: a page where a visitor watches an agent haggle inside limits that it is never told, pages where two owners use it for real on testnet, and the documentation.
+You maintain the website of Handpenny: a page where a visitor watches an agent haggle inside limits that it is never told, pages where two owners use it for real on testnet, and the documentation.
 
 The rule that everything here serves: **an owner's limits and keys do not leave the browser.** There is no server to send them to, and there must not be one.
 
@@ -23,7 +23,7 @@ src/demo/
 src/pages/                  Open, Join, Mandate, Offer, Bargain, Chain, Yours
   parts.tsx                 what several pages share
 src/lib/
-  chain.ts                  the one Handsel client, and hooks for loading and for buttons
+  chain.ts                  the one Handpenny client, and hooks for loading and for buttons
   signers.ts                who signs for an owner: a test key or the Varial wallet
   store.ts                  what this browser keeps for an owner
   router.ts                 pages live after the #
@@ -37,7 +37,7 @@ film/                       makes the demo video by using the live site
 brand/                      makes the pictures
 ```
 
-The contract lives in `handsel-contracts`. `@handsel/sdk` and `@handsel/agent` live in `handsel-agent`, and this app installs both from a release of that repository.
+The contract lives in `handpenny-contracts`. `@handpenny/sdk` and `@handpenny/agent` live in `handpenny-agent`, and this app installs both from a release of that repository.
 
 ## Versions
 
@@ -69,7 +69,7 @@ const { busy, error, run } = useWork();
 
 <button type="button" disabled={busy !== undefined} onClick={() =>
   run("Closing the mandate", async () => {
-    await handsel.revoke(await signerFor(owner), id);
+    await handpenny.revoke(await signerFor(owner), id);
     await reload();
   })
 }>
@@ -77,7 +77,7 @@ const { busy, error, run } = useWork();
 </button>
 ```
 
-`handsel.revoke` simulates, signs, sends and waits. It throws `Refused` with the contract's reason as a sentence, which `useWork` keeps for you to show.
+`handpenny.revoke` simulates, signs, sends and waits. It throws `Refused` with the contract's reason as a sentence, which `useWork` keeps for you to show.
 
 ## Rules for the code
 
@@ -92,7 +92,7 @@ const { busy, error, run } = useWork();
 
 Do these in order. Each step is at least one commit.
 
-1. If it needs a change in the SDK, make that first in `handsel-agent`, and work with `HANDSEL_AGENT=../handsel-agent npm run dev`.
+1. If it needs a change in the SDK, make that first in `handpenny-agent`, and work with `HANDPENNY_AGENT=../handpenny-agent npm run dev`.
 2. Write the failing test: in `test` for logic, in `e2e` for something a person does.
 3. Change `src/lib`, then the page, then the styles.
 4. Look at it in a narrow window, in dark mode, and without a mouse.
@@ -122,7 +122,7 @@ npm run test:e2e      # real bargains on testnet, about five minutes
 
 | Variable | Used by | Meaning |
 |---|---|---|
-| `HANDSEL_AGENT` | `npm run dev` | Use the SDK and the agent from this folder, not the released ones |
+| `HANDPENNY_AGENT` | `npm run dev` | Use the SDK and the agent from this folder, not the released ones |
 | `BASE_PATH` | `npm run build`, `npm run docs:build` | The path the site is served under. `/` if you leave it out |
 | `SITE_URL` | the same | The full address, for the picture that chats show |
 | `BASE_URL` | `npm run test:e2e`, `film/film.ts` | A site that is already up |

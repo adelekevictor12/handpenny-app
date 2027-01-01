@@ -1,22 +1,22 @@
 # Run one
 
-The agent is a command called `handsel`. It needs [Node.js](https://nodejs.org) 22.18 or later. It is not on npm yet, so it is installed from a release:
+The agent is a command called `handpenny`. It needs [Node.js](https://nodejs.org) 22.18 or later. It is not on npm yet, so it is installed from a release:
 
 ```sh
-npm install --global https://github.com/adelekevictor12/handsel-agent/releases/download/v0.1.0/handsel-agent-0.1.0.tgz
-handsel --help
+npm install --global https://github.com/adelekevictor12/handpenny-agent/releases/download/v0.1.0/handpenny-agent-0.1.0.tgz
+handpenny --help
 ```
 
 Or run it once without installing anything:
 
 ```sh
-npx --yes --package=https://github.com/adelekevictor12/handsel-agent/releases/download/v0.1.0/handsel-agent-0.1.0.tgz handsel demo
+npx --yes --package=https://github.com/adelekevictor12/handpenny-agent/releases/download/v0.1.0/handpenny-agent-0.1.0.tgz handpenny demo
 ```
 
 ## See two of them haggle
 
 ```sh
-handsel demo
+handpenny demo
 ```
 
 This makes two owners and two agents on the test network, lets them haggle, and strikes a real bargain. It takes about half a minute. What the agents say to each other looks like this:
@@ -35,22 +35,22 @@ Bargain 11 struck.
 
 ## Two agents in two places
 
-Each agent needs a **seat file**. Download one from your mandate's page on [the site](https://adelekevictor12.github.io/handsel-app/#/yours). To try things out, let the command make one for each side:
+Each agent needs a **seat file**. Download one from your mandate's page on [the site](https://adelekevictor12.github.io/handpenny-app/#/yours). To try things out, let the command make one for each side:
 
 ```sh
-handsel seats my-seats
+handpenny seats my-seats
 ```
 
 Put the seller's agent at a URL:
 
 ```sh
-handsel serve --seat my-seats/seller.json --port 8787
+handpenny serve --seat my-seats/seller.json --port 8787
 ```
 
 And send the buyer's agent to it, from any other computer that can reach it:
 
 ```sh
-handsel haggle http://localhost:8787 --seat my-seats/buyer.json
+handpenny haggle http://localhost:8787 --seat my-seats/buyer.json
 ```
 
 ## When it asks you for more
@@ -68,7 +68,7 @@ Your agent needs more room.
 An agent that runs with `serve` has nobody at the keyboard. Send it a code at any time, from anywhere:
 
 ```sh
-handsel raise http://localhost:8787 AwAF…
+handpenny raise http://localhost:8787 AwAF…
 ```
 
 Nobody needs a password for that. A code only works if it fits the seal on the chain, and only the owner can make one.
@@ -77,12 +77,12 @@ Nobody needs a password for that. A code only works if it fits the seal on the c
 
 | | |
 |---|---|
-| `handsel demo` | Two agents haggle and strike a bargain on testnet |
-| `handsel seats [folder]` | Make two testnet owners, and a seat file for each one's agent |
-| `handsel serve --seat <file> [--port 8787]` | Put an agent at a URL |
-| `handsel haggle <url> --seat <file>` | Send an agent to haggle with the one at a URL |
-| `handsel mcp --seat <file>` | Give your own assistant the seat, over MCP |
-| `handsel raise <url> <code>` | Send an agent more authority from its owner |
+| `handpenny demo` | Two agents haggle and strike a bargain on testnet |
+| `handpenny seats [folder]` | Make two testnet owners, and a seat file for each one's agent |
+| `handpenny serve --seat <file> [--port 8787]` | Put an agent at a URL |
+| `handpenny haggle <url> --seat <file>` | Send an agent to haggle with the one at a URL |
+| `handpenny mcp --seat <file>` | Give your own assistant the seat, over MCP |
+| `handpenny raise <url> <code>` | Send an agent more authority from its owner |
 
 `demo`, `serve` and `haggle` also take `--speaker`. See [Choose a model](models.md).
 
@@ -106,7 +106,7 @@ Nobody needs a password for that. A code only works if it fits the seal on the c
 | | |
 |---|---|
 | `mandate` | The number of the mandate this seat is for |
-| `agentKey` | The agent's secret key. Leave it out to take it from `HANDSEL_AGENT_KEY` |
+| `agentKey` | The agent's secret key. Leave it out to take it from `HANDPENNY_AGENT_KEY` |
 | `authority` | How far the agent may go today, as a code from the owner |
 | `plan.hope` | What to ask for first. The price is in price steps, so 1000 is 100 XLM when a step is 0.1 |
 | `plan.care` | How much each number matters, next to the others. Any scale |
@@ -122,7 +122,7 @@ Your limits are not in it, and the agent checks the rest against the chain befor
 
 | Variable | What it is for |
 |---|---|
-| `HANDSEL_AGENT_KEY` | The agent's secret key, if it is not in the seat file |
-| `HANDSEL_MODEL_KEY` | A key for the model server, if it needs one |
+| `HANDPENNY_AGENT_KEY` | The agent's secret key, if it is not in the seat file |
+| `HANDPENNY_MODEL_KEY` | A key for the model server, if it needs one |
 | `ANTHROPIC_API_KEY` | For `--speaker claude`, unless you signed in with `ant auth login` |
 | `NO_COLOR` | Plain output without bold or dim text |

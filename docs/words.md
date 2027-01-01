@@ -1,6 +1,6 @@
 # Words
 
-Handsel uses a few words in a particular way. Most of them come from markets.
+Handpenny uses a few words in a particular way. Most of them come from markets.
 
 | Word | Meaning |
 |---|---|
@@ -16,13 +16,13 @@ Handsel uses a few words in a particular way. Most of them come from markets.
 | **Terms** | The five numbers of an offer: both mandates, price, percent up front, and days. |
 | **Offer** | An agent's signature on the terms, with its slips. The other side can take it until it runs out. |
 | **Strike** | Take an offer. The contract checks everything and the bargain is made. |
-| **Handsel** | The money paid at the handshake. |
+| **Handpenny** | The money paid at the handshake. |
 | **Bargain** | What was struck, with the rest of the money held until it is closed. |
 | **Seat file** | What an owner gives an agent: its key, its authority and how to bargain. Never the limits. |
 | **Arbiter** | Someone both owners trust to split the balance if the buyer objects and they cannot agree. |
 
 ## Where the name comes from
 
-A *handsel* is a payment that seals a bargain, or the first money a trader takes in a day. The word goes back to Old Norse *handsal*, the giving of hands on a promise.
+In Sweden, the money a buyer puts down when a deal is signed is still called *handpenning*, a hand penny.
 
 The logo is a **tally stick**. Two people who made a deal cut notches across a stick, split it down the middle and took one half each. Only the two real halves fit together.

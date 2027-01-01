@@ -4,10 +4,10 @@ There is one contract. It has no constructor, no admin, no upgrade and no fee, s
 
 | | |
 |---|---|
-| Testnet address | [`CCSCUVQEPUNKKOGD7CQ4FZY7WLVAZZBL7CDADJMDEHTH4DPRPIQ2WG3Y`](https://stellar.expert/explorer/testnet/contract/CCSCUVQEPUNKKOGD7CQ4FZY7WLVAZZBL7CDADJMDEHTH4DPRPIQ2WG3Y) |
-| SHA-256 of the code | `602efcb8eb4f79ca6051a3b1bbb63cb8a887a588b574fc08188caeb7e0f937aa` |
-| Source | [`contracts/handsel`](https://github.com/adelekevictor12/handsel-contracts/tree/main/contracts/handsel) |
-| Specification | [`SPEC.md`](https://github.com/adelekevictor12/handsel-contracts/blob/main/SPEC.md). If this page and the specification ever differ, the specification is right |
+| Testnet address | [`CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X`](https://stellar.expert/explorer/testnet/contract/CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X) |
+| SHA-256 of the code | `ba12818346e45a560ab853ec1e2820c48c4377fe5c3140c85b72b2000ff10275` |
+| Source | [`contracts/handpenny`](https://github.com/adelekevictor12/handpenny-contracts/tree/main/contracts/handpenny) |
+| Specification | [`SPEC.md`](https://github.com/adelekevictor12/handpenny-contracts/blob/main/SPEC.md). If this page and the specification ever differ, the specification is right |
 
 It is not on the main network, because it has not been audited.
 
@@ -191,7 +191,7 @@ fn bargain(id: u32) -> Bargain
 fn counts() -> Counts
 ```
 
-Numbers start at 1 and go up by one. So `counts` and a loop are enough to read everything that ever happened in this contract. The [On-chain page](https://adelekevictor12.github.io/handsel-app/#/chain) of the app does just that.
+Numbers start at 1 and go up by one. So `counts` and a loop are enough to read everything that ever happened in this contract. The [On-chain page](https://adelekevictor12.github.io/handpenny-app/#/chain) of the app does just that.
 
 ## Types
 
@@ -252,17 +252,17 @@ You need [stellar-cli](https://developers.stellar.org/docs/tools/cli). `--source
 
 ```sh
 stellar keys generate me --network testnet --fund
-HANDSEL=CCSCUVQEPUNKKOGD7CQ4FZY7WLVAZZBL7CDADJMDEHTH4DPRPIQ2WG3Y
+HANDPENNY=CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X
 
 # Read. This sends nothing.
-stellar contract invoke --id $HANDSEL --network testnet --source-account me --send=no -- counts
-stellar contract invoke --id $HANDSEL --network testnet --source-account me --send=no -- bargain --id 23
+stellar contract invoke --id $HANDPENNY --network testnet --source-account me --send=no -- counts
+stellar contract invoke --id $HANDPENNY --network testnet --source-account me --send=no -- bargain --id 23
 
 # Release a payment when the time to object is over.
-stellar contract invoke --id $HANDSEL --network testnet --source-account me -- claim --id 23
+stellar contract invoke --id $HANDPENNY --network testnet --source-account me -- claim --id 23
 
 # Every function and what it takes.
-stellar contract invoke --id $HANDSEL --network testnet --source-account me -- --help
+stellar contract invoke --id $HANDPENNY --network testnet --source-account me -- --help
 ```
 
 Bargain 23 was paid long ago, so that `claim` is refused with error 30, `BargainClosed`.

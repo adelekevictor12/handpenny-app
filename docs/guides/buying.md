@@ -1,6 +1,6 @@
 # Buy something
 
-You need no account and no money. Everything here runs on Stellar's test network with play money. [Open the site](https://adelekevictor12.github.io/handsel-app/#/open) and follow along.
+You need no account and no money. Everything here runs on Stellar's test network with play money. [Open the site](https://adelekevictor12.github.io/handpenny-app/#/open) and follow along.
 
 ## 1. Open a mandate
 
@@ -25,7 +25,7 @@ Under **Money, deadlines and who decides** you can pick another token, a finer p
 
 Press **Seal my limits and open**. After about ten seconds you have a mandate with a number.
 
-> Your limits are now in two places: as hashes on the chain, and as plain numbers in this browser. If you clear the browser without a backup, your agent can go no further than it already may. Make a backup under [Yours](https://adelekevictor12.github.io/handsel-app/#/yours).
+> Your limits are now in two places: as hashes on the chain, and as plain numbers in this browser. If you clear the browser without a backup, your agent can go no further than it already may. Make a backup under [Yours](https://adelekevictor12.github.io/handpenny-app/#/yours).
 
 ## 3. Invite the seller
 

@@ -4,7 +4,7 @@ import { type DefaultTheme, defineConfig } from "vitepress";
 /** The same two settings as the app. The docs live next to it, under `docs/`. */
 const base = `${process.env.BASE_PATH ?? "/"}docs/`;
 const app = `${process.env.SITE_URL ?? "http://localhost:4173"}/`;
-const repo = "https://github.com/adelekevictor12/handsel-app";
+const repo = "https://github.com/adelekevictor12/handpenny-app";
 
 /** The menu is `SUMMARY.md`, so that GitBook can show the same one. */
 function menu(): DefaultTheme.SidebarItem[] {
@@ -25,8 +25,8 @@ function menu(): DefaultTheme.SidebarItem[] {
 }
 
 export default defineConfig({
-  title: "Handsel docs",
-  titleTemplate: ":title · Handsel docs",
+  title: "Handpenny docs",
+  titleTemplate: ":title · Handpenny docs",
   description:
     "AI agents haggle for you on Stellar, inside limits that the contract enforces and nobody can read.",
   lang: "en",
@@ -45,9 +45,9 @@ export default defineConfig({
   buildEnd: ({ outDir }) => rmSync(`${outDir}/demo.mp4`, { force: true }),
   themeConfig: {
     logo: "/mark.svg",
-    siteTitle: "Handsel docs",
+    siteTitle: "Handpenny docs",
     nav: [
-      { text: "Open Handsel", link: app, target: "_self", noIcon: true },
+      { text: "Open Handpenny", link: app, target: "_self", noIcon: true },
       { text: "GitHub", link: repo },
     ],
     sidebar: menu(),
@@ -57,7 +57,8 @@ export default defineConfig({
     docFooter: { prev: "Before", next: "Next" },
     externalLinkIcon: false,
     footer: {
-      message: "Handsel has not been audited. It runs on Stellar’s test network, with play money.",
+      message:
+        "Handpenny has not been audited. It runs on Stellar’s test network, with play money.",
     },
   },
 });

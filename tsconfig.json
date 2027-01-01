@@ -16,5 +16,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "test", "e2e", "docs/.vitepress/**/*.ts", "*.ts"]
+  "include": ["src", "test", "e2e", "film", "docs/.vitepress/**/*.ts", "*.ts"]
 }

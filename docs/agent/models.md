@@ -32,7 +32,7 @@ handsel demo --speaker qwen2.5:7b --url http://localhost:11434/v1
 
 Set `HANDSEL_MODEL_KEY` if the server wants a key.
 
-To use such a server from the site, it has to allow requests from other sites. For Ollama, start it with `OLLAMA_ORIGINS=https://adelekevictor12.github.io`.
+To use such a server from the site, it has to allow requests from other sites. For Ollama, start it with `OLLAMA_ORIGINS=https://adelekevictor12.github.io`. Chrome also asks you once whether the site may connect to devices on your local network, and your own computer counts as one. Allow it.
 
 ## Your own
 

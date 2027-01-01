@@ -867,6 +867,8 @@ b.wax {
   display: grid;
   place-items: center;
   height: 100%;
+  /* The beads lie on top of the slider, and a mouse has to reach it. */
+  pointer-events: none;
 }
 .walk i::before {
   content: "";

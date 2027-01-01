@@ -32,3 +32,26 @@ test("the table on the home page", async ({ someone }) => {
   await visitor.getByRole("button", { name: "Pay the rest" }).click();
   await expect(visitor.getByText("followed when you accepted the chairs")).toBeVisible();
 });
+
+test("the hash walk follows a mouse, from bead to bead", async ({ someone }) => {
+  const visitor = await someone();
+  await visitor.goto("");
+  const walk = visitor.getByLabel("Your agent offers");
+  await walk.scrollIntoViewIfNeeded();
+  const box = await walk.boundingBox();
+  if (!box) throw new Error("the walk is not there");
+  /** The middle of a bead. There are 18 of them, and the first is 10 XLM. */
+  const bead = (place: number) => box.x + (box.width / 18) * (place - 0.5);
+  const y = box.y + box.height / 2;
+
+  await expect(visitor.getByText("hashes it 12 times")).toBeVisible();
+  await visitor.mouse.move(bead(12), y);
+  await visitor.mouse.down();
+  await visitor.mouse.move(bead(14), y, { steps: 8 });
+  await expect(visitor.getByText("hashes it 14 times")).toBeVisible();
+  await visitor.mouse.move(bead(17), y, { steps: 8 });
+  await visitor.mouse.up();
+  await expect(visitor.getByText("There is nothing to show for 170 XLM.")).toBeVisible();
+  await visitor.mouse.click(bead(1), y);
+  await expect(visitor.getByText("hashes it once")).toBeVisible();
+});

@@ -25,7 +25,7 @@
   <text class="b m" x="640" y="286">Seller’s agent</text>
   <text class="s m" x="640" y="307">knows today’s authority</text>
   <rect class="box" style="fill:#1d2757;stroke:#1d2757" x="255.0" y="140.0" width="250" height="70" rx="9"/>
-  <text class="b m" style="fill:#fff" x="380" y="171">Handsel contract</text>
+  <text class="b m" style="fill:#fff" x="380" y="171">Handpenny contract</text>
   <text class="s m" style="fill:#d7defa" x="380" y="192">checks both seals, holds the rest</text>
   <path class="line" d="M120 91V257" marker-end="url(#to)"/>
   <text x="130" y="213">slips</text>

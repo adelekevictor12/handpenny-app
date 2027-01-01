@@ -1,5 +1,5 @@
 /** Small pieces of text that appear all over the app. Nothing here loads the Stellar SDK. */
-import type { Numbers, Side } from "@handsel/sdk";
+import type { Bargain, Numbers, Side } from "@handsel/sdk";
 
 /** "GABC...WXYZ" */
 export const short = (id: string) => (id.length > 14 ? `${id.slice(0, 4)}…${id.slice(-4)}` : id);
@@ -10,6 +10,34 @@ export const plural = (count: number, one: string) => `${count} ${one}${count ==
 export function partWay(from: Numbers, to: Numbers, share: number): Numbers {
   const at = (field: keyof Numbers) => from[field] + Math.trunc((to[field] - from[field]) * share);
   return { price: at("price"), deposit: at("deposit"), days: at("days") };
+}
+
+/** The parts of a bargain's price, and where each of them is now. */
+export function whereItIs({
+  price,
+  deposit,
+  state,
+}: Pick<Bargain, "price" | "deposit" | "state">): {
+  kind: "paid" | "held" | "back";
+  amount: bigint;
+  words: string;
+}[] {
+  const balance = price - deposit;
+  const back = (amount: bigint) => ({ kind: "back" as const, amount, words: "back to the buyer" });
+  const paid = (amount: bigint, words: string) => ({ kind: "paid" as const, amount, words });
+  const rest = () => {
+    switch (state.kind) {
+      case "paid":
+        return [paid(balance, "on delivery")];
+      case "refunded":
+        return [back(balance)];
+      case "split":
+        return [paid(state.toSeller, "to the seller"), back(balance - state.toSeller)];
+      default:
+        return [{ kind: "held" as const, amount: balance, words: "held by the contract" }];
+    }
+  };
+  return [paid(deposit, "at the handshake"), ...rest()].filter(({ amount }) => amount > 0n);
 }
 
 /** What each side would rather avoid, for labels on a limit. */

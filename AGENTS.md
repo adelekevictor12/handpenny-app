@@ -31,6 +31,7 @@ src/lib/
   words.ts                  numbers, times and errors as text
 src/styles.css              all styles. Custom properties at the top
 docs/                       the documentation. Plain Markdown, no VitePress or GitBook syntax
+gitbook-docs.yaml           tells GitBook to show docs/. It syncs with the branch gitbook, a copy of main
 test/                       unit tests (Vitest)
 e2e/                        a visitor and two owners, in a real browser on testnet (Playwright)
 film/                       makes the demo video by using the live site

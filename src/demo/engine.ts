@@ -22,7 +22,7 @@ import {
   TESTNET,
   type TokenInfo,
 } from "@handsel/sdk";
-import { sayError } from "../lib/words.ts";
+import { partWay, sayError } from "../lib/words.ts";
 import { hack } from "./hack.ts";
 import {
   type Answer,
@@ -58,12 +58,6 @@ function someSeller(): Numbers {
   return { price: between(1100, 1300), deposit: between(15, 25), days: between(5, 10) };
 }
 
-/** Part of the way from the agent's first offer to the visitor's limit. */
-export function partWay(limits: Numbers, share: number): Numbers {
-  const at = (f: keyof Numbers) => ORDER.hope[f] + Math.trunc((limits[f] - ORDER.hope[f]) * share);
-  return { price: at("price"), deposit: at("deposit"), days: at("days") };
-}
-
 export function startTable(limits: Numbers, choice: SpeakerChoice): LiveTable {
   const handsel = new Handsel(TESTNET);
   const listeners = new Set<() => void>();
@@ -96,7 +90,7 @@ export function startTable(limits: Numbers, choice: SpeakerChoice): LiveTable {
     const room = (["price", "deposit", "days"] as const).some((f) => edge[f] < limits[f]);
     // The agent already has everything there is.
     if (!buyer || !room) return undefined;
-    const further = partWay(limits, FURTHER);
+    const further = partWay(ORDER.hope, limits, FURTHER);
     const more = (["price", "deposit", "days"] as const).some((f) => edge[f] < further[f]);
     const answer = await new Promise<Answer>((answered) => {
       reply = answered;
@@ -134,7 +128,7 @@ export function startTable(limits: Numbers, choice: SpeakerChoice): LiveTable {
     set({
       phase: { at: "talk" },
       seals: { price: hex(price), deposit: hex(deposit), days: hex(days) },
-      edge: partWay(limits, 0.5),
+      edge: partWay(ORDER.hope, limits, 0.5),
     });
     await converse(table.agents(), table.token);
   }

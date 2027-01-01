@@ -6,6 +6,12 @@ export const short = (id: string) => (id.length > 14 ? `${id.slice(0, 4)}…${id
 
 export const plural = (count: number, one: string) => `${count} ${one}${count === 1 ? "" : "s"}`;
 
+/** Part of the way from one set of numbers to another, rounded towards the first. */
+export function partWay(from: Numbers, to: Numbers, share: number): Numbers {
+  const at = (field: keyof Numbers) => from[field] + Math.trunc((to[field] - from[field]) * share);
+  return { price: at("price"), deposit: at("deposit"), days: at("days") };
+}
+
 /** What each side would rather avoid, for labels on a limit. */
 export const LIMIT_WORDS: Record<Side, Record<keyof Numbers, string>> = {
   buy: {

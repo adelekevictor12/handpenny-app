@@ -22,7 +22,7 @@ But a language model can be talked into things, and it is bad at keeping a secre
 
 - In [a study of nine models haggling over price](https://arxiv.org/abs/2506.00073), every model sometimes agreed to more than its budget, from 0.36% of negotiations for the best one to 11.76% for the worst. They had been told not to disclose the budget unless it was necessary. The authors write that many "reveal their budget easily".
 - In [1,296 negotiations between nine models](https://aisel.aisnet.org/icis2026/translated/translated/170/), agents often went past their budget and did not walk away from bad deals.
-- In [our own test](agent/models.md#what-happens-when-you-tell-it-your-limits), a small model that was told its owner's limits gave one away in 23 of 60 talks, and closed a deal past one in 41.
+- In [our own test](agent/models.md#what-happens-when-you-tell-it-your-limits), a small model that was told its owner's limits gave one away in 23 of 60 talks, and closed a deal past one in 41. A larger one closed 12, all of them after the seller sent it fake orders.
 
 You can ask a model to keep a secret. You cannot make it. So Handpenny does not tell it the secret, and does not rely on it to say no.
 

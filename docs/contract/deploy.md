@@ -67,7 +67,9 @@ If nobody pays, nothing is lost. The contract is put away, and the next person w
 
 ## The test network starts over
 
-Stellar [resets testnet](https://developers.stellar.org/docs/networks) two to four times a year, and says so at least two weeks before. Then everything on it is gone, this contract too. It has to be deployed again and gets a new address.
+Stellar [resets testnet](https://developers.stellar.org/docs/networks) two to four times a year, and says so at least two weeks before. Then everything on it is gone: accounts, mandates, bargains, and this contract.
+
+`scripts/deploy.sh` brings the contract back at the same address, if the same identity runs it. An address is made from the deployer's account and a random number called the salt, and `deployments/testnet.json` keeps that number. So the apps and packages that know the address go on working. The mandates and bargains do not come back.
 
 ## On the main network
 

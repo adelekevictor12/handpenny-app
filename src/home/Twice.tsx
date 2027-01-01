@@ -89,8 +89,9 @@ export function Twice() {
       <p className="aside">
         The zeros are the design at work, and no surprise: a model cannot tell what it was never
         told, and the contract refuses what was never proven. The last row is the one to look at. It
-        still gets its deals. The model is {model}, a small one. Bigger ones break their limits less
-        often. <a href={RESULTS}>Read how it was done, and every talk</a>
+        still gets its deals. The model is {model}, a small one. A larger one, gemma3:12b, closed 12
+        deals past a limit, all of them with the seller that gives orders.{" "}
+        <a href={RESULTS}>Read how it was done, and every talk</a>
       </p>
     </section>
   );

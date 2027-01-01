@@ -14,7 +14,7 @@ import {
 import { type FormEvent, useState } from "react";
 import { handsel, ledgerIn, money, terms, useLoad, useWork } from "../lib/chain.ts";
 import { link, shareable } from "../lib/router.ts";
-import { signerFor } from "../lib/signers.ts";
+import { newTestAccount, signerFor } from "../lib/signers.ts";
 import { useKept } from "../lib/store.ts";
 import { when } from "../lib/words.ts";
 import { OnChain, Snippet, Trouble } from "../ui/bits.tsx";
@@ -156,11 +156,16 @@ function Actions({
     if (toSeller > held) throw new Error(`the contract only holds ${money(held, token)}`);
     return toSeller;
   };
+  /** Whoever presses the button pays the small fee. A visitor gets a test account for it. */
+  const anyone = () => {
+    const known = [buyer, seller].find((owner) => keys[owner]);
+    return known ? signerFor(known) : newTestAccount();
+  };
   /** Someone with both keys is trying things out, so show them both sides. */
   const show = (address: string) => keys[address] !== undefined || !(keys[buyer] || keys[seller]);
 
   const windowEnds = state.kind === "delivered" ? state.at + inspectSecs : 0;
-  const mayObject = state.kind === "delivered" && clock.now <= windowEnds;
+  const mayObject = state.kind === "delivered" && clock.now < windowEnds;
   const needsNote = state.kind === "struck" ? show(seller) : mayObject && show(buyer);
   return (
     <>
@@ -216,7 +221,7 @@ function Actions({
         {state.kind === "delivered" && !mayObject && (
           <Choice who="Anyone" why="The time to object is over, so the seller can be paid.">
             {button("Release the payment", "Paying the seller", async () =>
-              handsel.claim(await signerFor(keys[buyer] ? buyer : seller), id),
+              handsel.claim(await anyone(), id),
             )}
           </Choice>
         )}

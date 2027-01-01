@@ -10,3 +10,4 @@ playwright-report
 .env
 .tarballs
 film/out
+brand/out/banner-*.png

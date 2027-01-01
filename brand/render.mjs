@@ -19,7 +19,9 @@ async function shoot(file, query, size) {
 }
 
 const banner = { width: 1280, height: 360 };
-for (const repo of ["contracts", "agent", "app"]) {
+await shoot(".github/assets/banner.png", "?repo=app", banner);
+// For the other two repositories, to copy into their own `.github/assets`.
+for (const repo of ["contracts", "agent"]) {
   await shoot(`brand/out/banner-${repo}.png`, `?repo=${repo}`, banner);
 }
 // What chat apps show when someone shares a link to the site.

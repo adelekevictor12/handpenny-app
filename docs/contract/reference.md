@@ -13,19 +13,19 @@ It is not on the main network, because it has not been audited.
 
 | Function | Who signs | What it does | Network fee |
 |---|---|---|---|
-| [`open`](#open) | the owner | Opens a mandate | 0.021 |
+| [`open`](#open) | the owner | Opens a mandate | 0.020 |
 | [`revoke`](#revoke) | its owner | Closes a mandate | 0.0005 |
 | [`strike`](#strike) | both agents | Strikes a bargain and moves the money | 0.12 |
-| [`deliver`](#deliver) | the seller | Says that the goods have arrived | 0.009 |
+| [`deliver`](#deliver) | the seller | Says that the goods have arrived | 0.008 |
 | [`accept`](#accept) | the buyer | Pays the seller | 0.0008 |
-| [`object`](#object) | the buyer | Stops the clock | 0.0035 |
+| [`object`](#object) | the buyer | Stops the clock | 0.0033 |
 | [`claim`](#claim) | nobody | Pays the seller when the time to object is over | 0.0008 |
 | [`reclaim`](#reclaim) | the buyer | Takes the balance back after the due date | 0.0008 |
-| [`settle`](#settle) | buyer and seller | Splits the balance as both agreed | 0.005 |
+| [`settle`](#settle) | buyer and seller | Splits the balance as both agreed | 0.0044 |
 | [`arbitrate`](#arbitrate) | the arbiter | Splits the balance after an objection | 0.004 |
 | [`mandate`, `bargain`, `counts`](#reading) | nobody | Read | free |
 
-The fees are in XLM, measured on testnet on 1 January 2027. `strike` costs 0.08 XLM plus about 0.0025 for each day of delivery time, because it pays ahead for storing the bargain. The buyer also pays 0.0006 for `approve`, which is a function of the token.
+The fees are in XLM, measured on testnet on 1 January 2027. `strike` costs 0.08 XLM plus about 0.0024 for each day of delivery time, because it pays ahead for storing the bargain. The buyer also pays 0.0006 for `approve`, which is a function of the token.
 
 "Nobody" means that the contract asks for no signature. Somebody still has to send the transaction and pay its fee.
 
@@ -256,13 +256,13 @@ HANDPENNY=CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X
 
 # Read. This sends nothing.
 stellar contract invoke --id $HANDPENNY --network testnet --source-account me --send=no -- counts
-stellar contract invoke --id $HANDPENNY --network testnet --source-account me --send=no -- bargain --id 23
+stellar contract invoke --id $HANDPENNY --network testnet --source-account me --send=no -- bargain --id 36
 
 # Release a payment when the time to object is over.
-stellar contract invoke --id $HANDPENNY --network testnet --source-account me -- claim --id 23
+stellar contract invoke --id $HANDPENNY --network testnet --source-account me -- claim --id 36
 
 # Every function and what it takes.
 stellar contract invoke --id $HANDPENNY --network testnet --source-account me -- --help
 ```
 
-Bargain 23 was paid long ago, so that `claim` is refused with error 30, `BargainClosed`.
+Bargain 36 was paid long ago, so that `claim` is refused with error 30, `BargainClosed`.

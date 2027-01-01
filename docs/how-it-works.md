@@ -80,9 +80,9 @@ Fees for one bargain on testnet, on 1 January 2027:
 | | Who pays | XLM |
 |---|---|---|
 | Allow the contract to take the money | buyer | 0.0006 |
-| Open a mandate | each owner | 0.0212 |
-| Strike | the agent that takes the offer | 0.1319 |
-| Say that it is delivered | seller | 0.0094 |
+| Open a mandate | each owner | 0.0203 |
+| Strike | the agent that takes the offer | 0.1259 |
+| Say that it is delivered | seller | 0.0090 |
 | Accept | buyer | 0.0008 |
 
 That includes rent for what is stored on the chain. Handpenny itself takes nothing.

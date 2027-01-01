@@ -43,6 +43,7 @@ Not that we know of, and we looked on 1 January 2027. These come closest:
 | | What it does | How it differs |
 |---|---|---|
 | [Haggle Protocol](https://github.com/haggle-protocol/haggle-protocol), on Base and Solana | Two agents take turns making offers in a contract, while the money at stake shrinks | Everybody can read the offers, and nothing holds an agent to its owner's limit |
+| [Settlex](https://github.com/musa-ok/settlex-stellar-hackathon), on Stellar testnet | Two agents negotiate an invoice or a refund, and a person approves the payment | Its server keeps the budget and tells it to the agent. No contract checks it |
 | [HushPrice](https://github.com/vincenbaj/hushprice), on BNB testnet | A contract compares two encrypted prices and says whether they fit | Each person names one number. Nobody haggles, and there is no agent |
 | [Mattering](https://github.com/Layer-Loop/mattering) | Two agents open sealed offers at the same moment, round by round, with a hidden limit that their owners signed | No money moves. Going past a limit can be shown afterwards, but it is not prevented |
 | [A research paper](https://arxiv.org/abs/2601.00911) about agents that bargain on your own device | Each offer comes with a zero-knowledge proof that it is inside a private range | The agent makes the proof, so it has to know the range |

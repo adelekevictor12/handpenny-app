@@ -6,7 +6,11 @@ You seal your limits in a contract on [Stellar](https://stellar.org): the most y
 
 Then your agent and the other side's agent haggle. When they agree, the contract strikes the bargain, pays the deposit to the seller and holds the rest until the goods arrive. That first payment at the handshake has an old name in English. It is called a *handsel*.
 
-[Try it with play money](https://adelekevictor12.github.io/handsel-app/). It takes about a minute, and needs no wallet.
+[Try it with play money](https://adelekevictor12.github.io/handsel-app/). It takes about a minute, and needs no wallet. Or watch it, which takes three:
+
+[![Two agents haggling over 40 chairs. Watch the film.](assets/film.jpg)](https://adelekevictor12.github.io/handsel-app/demo.mp4)
+
+This is how the parts fit together:
 
 ![Two owners, their two agents and the contract](assets/parts.svg)
 

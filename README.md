@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://adelekevictor12.github.io/handsel-app/">Open the app</a> ·
+  <a href="https://adelekevictor12.github.io/handsel-app/demo.mp4">Watch the film</a> ·
   <a href="https://adelekevictor12.github.io/handsel-app/docs/">Documentation</a> ·
   <a href="https://github.com/adelekevictor12/handsel-app/issues">Open issues</a>
 </p>
@@ -20,6 +21,10 @@
 The web app for Handsel, and its documentation.
 
 Handsel lets an AI agent haggle over a purchase without knowing how far its owner would go. The owner's limit is sealed in a [contract on Stellar](https://github.com/adelekevictor12/handsel-contracts), which refuses a bargain past it, whoever signs. On this site you can try that with play money, and use it with somebody else.
+
+[![Two agents haggling over 40 chairs. Watch the film, three minutes.](docs/assets/film.jpg)](https://adelekevictor12.github.io/handsel-app/demo.mp4)
+
+In the film an open model with 7 billion parameters does the talking, and every bargain is a real transaction on Stellar's test network.
 
 ## What you can do here
 

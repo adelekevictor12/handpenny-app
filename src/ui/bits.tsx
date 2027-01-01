@@ -1,8 +1,7 @@
 /** Small parts used on every page. */
 import { type ReactNode, useEffect, useState } from "react";
+import { EXPLORER } from "../lib/links.ts";
 import { short } from "../lib/words.ts";
-
-const EXPLORER = "https://stellar.expert/explorer/testnet";
 
 /** A link to a transaction, contract or account on the block explorer. */
 export function OnChain({

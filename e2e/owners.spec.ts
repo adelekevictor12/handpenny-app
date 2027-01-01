@@ -40,7 +40,8 @@ test("the buyer objects, and the two split the balance with a signed link", asyn
   await expect(seller.getByText("37.5 XLM back to the buyer")).toBeVisible();
   await accessible(seller);
   await seller.getByRole("button", { name: "Agree, as the seller" }).click();
-  await expect(seller.getByText("split by agreement")).toBeVisible();
+  await expect(seller.getByText("split", { exact: true })).toBeVisible();
+  await expect(seller.getByText("37.5 XLM back to the buyer")).toBeVisible();
 });
 
 test("two agents haggle with seat files from the site", async ({ someone }, info) => {

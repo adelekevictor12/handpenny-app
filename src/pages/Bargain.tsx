@@ -16,7 +16,7 @@ import { handsel, ledgerIn, money, terms, useLoad, useWork } from "../lib/chain.
 import { link, shareable } from "../lib/router.ts";
 import { newTestAccount, signerFor } from "../lib/signers.ts";
 import { useKept } from "../lib/store.ts";
-import { when } from "../lib/words.ts";
+import { when, whereItIs } from "../lib/words.ts";
 import { OnChain, Snippet, Trouble } from "../ui/bits.tsx";
 import { STATE_WORDS, shortHash, Waiting, Work } from "./parts.tsx";
 
@@ -38,8 +38,8 @@ export function BargainPage({ id, proposal }: { id: number; proposal: string | n
 
   const { bargain, token } = data;
   // The price is in token units already, so a step of one unit gives it back.
-  const { price, deposit, held, state } = bargain;
-  const rest = state.kind === "paid" ? "paid" : isOpen(bargain) ? "held" : "back";
+  const { price, held, state } = bargain;
+  const parts = whereItIs(bargain);
   return (
     <>
       <header className="page">
@@ -48,13 +48,24 @@ export function BargainPage({ id, proposal }: { id: number; proposal: string | n
           Bargain {id}: {terms({ ...bargain.terms, price: 1 }, price, token)}
         </h1>
       </header>
-      <div className="money" style={{ gridTemplateColumns: widths(bargain) }}>
-        <span className="paid" />
-        <span className={rest} />
+      <div
+        className="money"
+        style={{
+          gridTemplateColumns: parts
+            .map(({ amount }) => `${Number((amount * 1000n) / price)}fr`)
+            .join(" "),
+        }}
+      >
+        {parts.map(({ kind, words }) => (
+          <span key={words} className={kind} />
+        ))}
       </div>
       <ul className="money-key">
-        <li className="paid">{money(deposit, token)} at the handshake</li>
-        <li className={rest}>{after(bargain, token)}</li>
+        {parts.map(({ kind, amount, words }) => (
+          <li key={words} className={kind}>
+            {money(amount, token)} {words}
+          </li>
+        ))}
       </ul>
       <dl className="facts">
         <dt>Buyer</dt>
@@ -99,27 +110,6 @@ export function BargainPage({ id, proposal }: { id: number; proposal: string | n
       )}
     </>
   );
-}
-
-/** The deposit and the rest, as widths of the bar. */
-const widths = ({ deposit, price }: Bargain) => {
-  const share = Number((deposit * 1000n) / price);
-  return `${share}fr ${1000 - share}fr`;
-};
-
-/** What became of the balance. */
-function after({ state, held, price, deposit }: Bargain, token: TokenInfo): string {
-  const balance = price - deposit;
-  switch (state.kind) {
-    case "paid":
-      return balance > 0n ? `${money(balance, token)} on delivery` : "nothing left to pay";
-    case "refunded":
-      return `${money(balance, token)} went back to the buyer`;
-    case "split":
-      return `${money(state.toSeller, token)} to the seller, ${money(balance - state.toSeller, token)} back`;
-    default:
-      return `${money(held, token)} held by the contract`;
-  }
 }
 
 function Actions({
@@ -189,6 +179,20 @@ function Actions({
               true,
             )}
           </Choice>
+        )}
+        {show(seller) && mayObject && (
+          <Choice
+            who="If you are the seller"
+            why={`Wait. The buyer can pay now, or object until ${when(windowEnds)}. After that, anyone can release your payment.`}
+          />
+        )}
+        {show(seller) && state.kind === "objected" && (
+          <Choice
+            who="If you are the seller"
+            why={`The buyer says something is wrong. Ask what it is, and agree on a split${
+              arbiter ? " or let the arbiter decide" : ""
+            }.`}
+          />
         )}
         {show(buyer) && (
           <Choice
@@ -279,12 +283,12 @@ function Actions({
   );
 }
 
-function Choice({ who, why, children }: { who: string; why: string; children: React.ReactNode }) {
+function Choice({ who, why, children }: { who: string; why: string; children?: React.ReactNode }) {
   return (
     <div className="choice">
       <h3>{who}</h3>
       <p>{why}</p>
-      <div className="buttons">{children}</div>
+      {children && <div className="buttons">{children}</div>}
     </div>
   );
 }

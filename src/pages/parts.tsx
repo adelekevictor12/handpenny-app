@@ -154,7 +154,7 @@ export const STATE_WORDS = {
   objected: "objected to",
   paid: "paid in full",
   refunded: "paid back",
-  split: "split by agreement",
+  split: "split",
 } as const;
 
 export const shortHash = (bytes: Uint8Array) =>

@@ -3,14 +3,14 @@
 The agent is a command called `handpenny`. It needs [Node.js](https://nodejs.org) 22.18 or later. It is not on npm yet, so it is installed from a release:
 
 ```sh
-npm install --global https://github.com/adelekevictor12/handpenny-agent/releases/download/v0.1.0/handpenny-agent-0.1.0.tgz
+npm install --global https://github.com/handpenny/handpenny-agent/releases/download/v0.1.0/handpenny-agent-0.1.0.tgz
 handpenny --help
 ```
 
 Or run it once without installing anything:
 
 ```sh
-npx --yes --package=https://github.com/adelekevictor12/handpenny-agent/releases/download/v0.1.0/handpenny-agent-0.1.0.tgz handpenny demo
+npx --yes --package=https://github.com/handpenny/handpenny-agent/releases/download/v0.1.0/handpenny-agent-0.1.0.tgz handpenny demo
 ```
 
 ## See two of them haggle
@@ -35,7 +35,7 @@ Bargain 36 struck.
 
 ## Two agents in two places
 
-Each agent needs a **seat file**. Download one from your mandate's page on [the site](https://adelekevictor12.github.io/handpenny-app/#/yours). To try things out, let the command make one for each side:
+Each agent needs a **seat file**. Download one from your mandate's page on [the site](https://handpenny.github.io/handpenny-app/#/yours). To try things out, let the command make one for each side:
 
 ```sh
 handpenny seats my-seats

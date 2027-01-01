@@ -34,7 +34,7 @@ interface AuthSigner extends Signer {
 }
 ```
 
-`keypairSigner(keypair)` makes one from a `Keypair` of `@stellar/stellar-sdk`. [signers.ts](https://github.com/adelekevictor12/handpenny-app/blob/main/src/lib/signers.ts) in the web app makes one from the Varial wallet.
+`keypairSigner(keypair)` makes one from a `Keypair` of `@stellar/stellar-sdk`. [signers.ts](https://github.com/handpenny/handpenny-app/blob/main/src/lib/signers.ts) in the web app makes one from the Varial wallet.
 
 ## Limits
 
@@ -172,7 +172,7 @@ If you want sealed limits for something else, these know nothing about Handpenny
 | `weaken(side, slip, from, to, max)` | The slip for an easier value, without the seed |
 | `holds(side, seal, slip, value, max)` | The check the contract makes |
 
-The same check in Rust is a small crate of its own: [`crates/seal`](https://github.com/adelekevictor12/handpenny-contracts/tree/main/crates/seal).
+The same check in Rust is a small crate of its own: [`crates/seal`](https://github.com/handpenny/handpenny-contracts/tree/main/crates/seal).
 
 ## Errors
 

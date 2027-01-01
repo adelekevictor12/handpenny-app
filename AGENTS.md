@@ -1,6 +1,6 @@
 # Instructions for coding agents
 
-This file is a complete brief for an AI agent (or a person) working on this repository. For what the contract does, read [SPEC.md](https://github.com/adelekevictor12/handpenny-contracts/blob/main/SPEC.md) in `handpenny-contracts`. For the SDK and the agent, read `AGENTS.md` in [handpenny-agent](https://github.com/adelekevictor12/handpenny-agent). Where they disagree, `SPEC.md` is right.
+This file is a complete brief for an AI agent (or a person) working on this repository. For what the contract does, read [SPEC.md](https://github.com/handpenny/handpenny-contracts/blob/main/SPEC.md) in `handpenny-contracts`. For the SDK and the agent, read `AGENTS.md` in [handpenny-agent](https://github.com/handpenny/handpenny-agent). Where they disagree, `SPEC.md` is right.
 
 ## Your role
 

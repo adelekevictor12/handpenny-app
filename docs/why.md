@@ -48,7 +48,7 @@ Not that we know of, and we looked on 1 January 2027. These come closest:
 | [Mattering](https://github.com/Layer-Loop/mattering) | Two agents open sealed offers at the same moment, round by round, with a hidden limit that their owners signed | No money moves. Going past a limit can be shown afterwards, but it is not prevented |
 | [A research paper](https://arxiv.org/abs/2601.00911) about agents that bargain on your own device | Each offer comes with a zero-knowledge proof that it is inside a private range | The agent makes the proof, so it has to know the range |
 
-What is new here is two things together: the contract itself turns down a deal past a hidden limit, and the agent does not know the limit either. If you know an earlier project that does both, please [tell us](https://github.com/adelekevictor12/handpenny-app/discussions).
+What is new here is two things together: the contract itself turns down a deal past a hidden limit, and the agent does not know the limit either. If you know an earlier project that does both, please [tell us](https://github.com/handpenny/handpenny-app/discussions).
 
 ## When should I not use it?
 

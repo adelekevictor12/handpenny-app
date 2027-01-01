@@ -6,9 +6,9 @@ You seal your limits in a contract on [Stellar](https://stellar.org): the most y
 
 Then your agent and the other side's agent haggle. When they agree, the contract strikes the bargain, pays the deposit to the seller and holds the rest until the goods arrive. That first payment is the *handpenny*. In Sweden it is still called *handpenning*, a hand penny.
 
-[Try it with play money](https://adelekevictor12.github.io/handpenny-app/). It takes about a minute, and needs no wallet. Or watch it, which takes three:
+[Try it with play money](https://handpenny.github.io/handpenny-app/). It takes about a minute, and needs no wallet. Or watch it, which takes three:
 
-[![Two agents haggling over 40 chairs. Watch the film.](assets/film.jpg)](https://adelekevictor12.github.io/handpenny-app/demo.mp4)
+[![Two agents haggling over 40 chairs. Watch the film.](assets/film.jpg)](https://handpenny.github.io/handpenny-app/demo.mp4)
 
 This is how the parts fit together:
 
@@ -41,7 +41,7 @@ Version 0.1, on Stellar's test network. **It has not been audited. Use play mone
 | | |
 |---|---|
 | Contract | [`CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X`](https://stellar.expert/explorer/testnet/contract/CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X) |
-| Source | [handpenny-contracts](https://github.com/adelekevictor12/handpenny-contracts), [handpenny-agent](https://github.com/adelekevictor12/handpenny-agent), [handpenny-app](https://github.com/adelekevictor12/handpenny-app) |
+| Source | [handpenny-contracts](https://github.com/handpenny/handpenny-contracts), [handpenny-agent](https://github.com/handpenny/handpenny-agent), [handpenny-app](https://github.com/handpenny/handpenny-app) |
 | Licence | MIT |
 
 ## Where to go next

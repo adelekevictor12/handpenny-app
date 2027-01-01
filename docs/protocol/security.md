@@ -31,7 +31,7 @@ To make it less:
 - **Name the other side.** If you know who you want to deal with, set *only deal with* when you open the mandate. Then there is no friend to strike with.
 - **Close the mandate** as soon as you suspect something. Every offer signed under it stops working.
 
-Try it yourself: on [the home page](https://adelekevictor12.github.io/handpenny-app/), choose "What if my agent is hacked?" while the agents are talking.
+Try it yourself: on [the home page](https://handpenny.github.io/handpenny-app/), choose "What if my agent is hacked?" while the agents are talking.
 
 ## If the other side is hostile
 
@@ -75,4 +75,4 @@ There is no admin key. That protects you from us, and it also means that we cann
 
 ## Report a problem
 
-Please do not open a public issue. Report it privately: [contract](https://github.com/adelekevictor12/handpenny-contracts/security/advisories/new), [agent and SDK](https://github.com/adelekevictor12/handpenny-agent/security/advisories/new), or [site](https://github.com/adelekevictor12/handpenny-app/security/advisories/new). You will get an answer within three days.
+Please do not open a public issue. Report it privately: [contract](https://github.com/handpenny/handpenny-contracts/security/advisories/new), [agent and SDK](https://github.com/handpenny/handpenny-agent/security/advisories/new), or [site](https://github.com/handpenny/handpenny-app/security/advisories/new). You will get an answer within three days.

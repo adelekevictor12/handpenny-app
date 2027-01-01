@@ -6,8 +6,8 @@ There is one contract. It has no constructor, no admin, no upgrade and no fee, s
 |---|---|
 | Testnet address | [`CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X`](https://stellar.expert/explorer/testnet/contract/CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X) |
 | SHA-256 of the code | `ba12818346e45a560ab853ec1e2820c48c4377fe5c3140c85b72b2000ff10275` |
-| Source | [`contracts/handpenny`](https://github.com/adelekevictor12/handpenny-contracts/tree/main/contracts/handpenny) |
-| Specification | [`SPEC.md`](https://github.com/adelekevictor12/handpenny-contracts/blob/main/SPEC.md). If this page and the specification ever differ, the specification is right |
+| Source | [`contracts/handpenny`](https://github.com/handpenny/handpenny-contracts/tree/main/contracts/handpenny) |
+| Specification | [`SPEC.md`](https://github.com/handpenny/handpenny-contracts/blob/main/SPEC.md). If this page and the specification ever differ, the specification is right |
 
 It is not on the main network, because it has not been audited.
 
@@ -191,7 +191,7 @@ fn bargain(id: u32) -> Bargain
 fn counts() -> Counts
 ```
 
-Numbers start at 1 and go up by one. So `counts` and a loop are enough to read everything that ever happened in this contract. The [On-chain page](https://adelekevictor12.github.io/handpenny-app/#/chain) of the app does just that.
+Numbers start at 1 and go up by one. So `counts` and a loop are enough to read everything that ever happened in this contract. The [On-chain page](https://handpenny.github.io/handpenny-app/#/chain) of the app does just that.
 
 ## Types
 

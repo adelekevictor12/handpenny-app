@@ -17,7 +17,7 @@ import { pathToFileURL } from "node:url";
 import { chromium, type Locator } from "@playwright/test";
 
 const {
-  BASE_URL = "https://adelekevictor12.github.io/handpenny-app/",
+  BASE_URL = "https://handpenny.github.io/handpenny-app/",
   MODEL,
   BROWSER_CHANNEL,
 } = process.env;

@@ -112,7 +112,7 @@ slip 7cd42b5d4f2945352b5150067c2574710c0efad2468697285c6f930ceee7b79f
 130.1 XLM: False
 ```
 
-To test a client in another language, [`vectors/seal.json`](https://github.com/adelekevictor12/handpenny-contracts/blob/main/vectors/seal.json) has examples that the contract and the SDK are both tested against.
+To test a client in another language, [`vectors/seal.json`](https://github.com/handpenny/handpenny-contracts/blob/main/vectors/seal.json) has examples that the contract and the SDK are both tested against.
 
 ## Where the idea comes from
 

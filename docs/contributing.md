@@ -4,9 +4,9 @@ Handpenny is three repositories. Each one has a `CONTRIBUTING.md` with the detai
 
 | Repository | What is in it | Language | Checks that must be green |
 |---|---|---|---|
-| [handpenny-contracts](https://github.com/adelekevictor12/handpenny-contracts) | The contract, its specification and the sealing scheme | Rust | `test`, `wasm` |
-| [handpenny-agent](https://github.com/adelekevictor12/handpenny-agent) | The SDK, the agent and the benchmark | TypeScript | `test` |
-| [handpenny-app](https://github.com/adelekevictor12/handpenny-app) | The web app and these pages | TypeScript, React | `test` |
+| [handpenny-contracts](https://github.com/handpenny/handpenny-contracts) | The contract, its specification and the sealing scheme | Rust | `test`, `wasm` |
+| [handpenny-agent](https://github.com/handpenny/handpenny-agent) | The SDK, the agent and the benchmark | TypeScript | `test` |
+| [handpenny-app](https://github.com/handpenny/handpenny-app) | The web app and these pages | TypeScript, React | `test` |
 
 ![How the three repositories depend on each other](assets/parts.svg)
 
@@ -18,9 +18,9 @@ You need [Node](https://nodejs.org) 22.18 or later. For the contract you need [R
 
 ```sh
 mkdir handpenny && cd handpenny
-git clone https://github.com/adelekevictor12/handpenny-contracts
-git clone https://github.com/adelekevictor12/handpenny-agent
-git clone https://github.com/adelekevictor12/handpenny-app
+git clone https://github.com/handpenny/handpenny-contracts
+git clone https://github.com/handpenny/handpenny-agent
+git clone https://github.com/handpenny/handpenny-app
 
 (cd handpenny-agent && npm ci && npm run demo)
 (cd handpenny-app && npm ci && npm run dev)
@@ -47,7 +47,7 @@ Every issue says what should change, how to tell that it is done, and which file
 
 Comment on the one you want and wait to be assigned. During a [Stellar Wave](https://www.drips.network/wave), apply through Drips instead, or the points do not count.
 
-Issues: [contracts](https://github.com/adelekevictor12/handpenny-contracts/issues) · [agent](https://github.com/adelekevictor12/handpenny-agent/issues) · [app](https://github.com/adelekevictor12/handpenny-app/issues)
+Issues: [contracts](https://github.com/handpenny/handpenny-contracts/issues) · [agent](https://github.com/handpenny/handpenny-agent/issues) · [app](https://github.com/handpenny/handpenny-app/issues)
 
 ## Three things that will be declined
 
@@ -83,7 +83,7 @@ Nothing has to be set to run any of it. These change something:
 
 ## Change these pages
 
-They are plain Markdown, in the [`docs`](https://github.com/adelekevictor12/handpenny-app/tree/main/docs) folder of the app's repository. The menu is [`SUMMARY.md`](https://github.com/adelekevictor12/handpenny-app/blob/main/docs/SUMMARY.md).
+They are plain Markdown, in the [`docs`](https://github.com/handpenny/handpenny-app/tree/main/docs) folder of the app's repository. The menu is [`SUMMARY.md`](https://github.com/handpenny/handpenny-app/blob/main/docs/SUMMARY.md).
 
 ```sh
 npm run docs:dev

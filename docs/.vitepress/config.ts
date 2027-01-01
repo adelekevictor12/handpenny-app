@@ -4,7 +4,7 @@ import { type DefaultTheme, defineConfig } from "vitepress";
 /** The same two settings as the app. The docs live next to it, under `docs/`. */
 const base = `${process.env.BASE_PATH ?? "/"}docs/`;
 const app = `${process.env.SITE_URL ?? "http://localhost:4173"}/`;
-const repo = "https://github.com/adelekevictor12/handpenny-app";
+const repo = "https://github.com/handpenny/handpenny-app";
 
 /** The menu is `SUMMARY.md`, so that GitBook can show the same one. */
 function menu(): DefaultTheme.SidebarItem[] {

@@ -4,7 +4,7 @@ Any assistant that speaks [MCP](https://modelcontextprotocol.io) can take the se
 
 ## Connect it
 
-Download a seat file from your mandate's page on [the site](https://adelekevictor12.github.io/handpenny-app/#/yours). Then add this to your assistant's MCP settings, with the full path to the file:
+Download a seat file from your mandate's page on [the site](https://handpenny.github.io/handpenny-app/#/yours). Then add this to your assistant's MCP settings, with the full path to the file:
 
 ```json
 {
@@ -13,7 +13,7 @@ Download a seat file from your mandate's page on [the site](https://adelekevicto
       "command": "npx",
       "args": [
         "--yes",
-        "--package=https://github.com/adelekevictor12/handpenny-agent/releases/download/v0.1.0/handpenny-agent-0.1.0.tgz",
+        "--package=https://github.com/handpenny/handpenny-agent/releases/download/v0.1.0/handpenny-agent-0.1.0.tgz",
         "handpenny",
         "mcp",
         "--seat",
@@ -27,7 +27,7 @@ Download a seat file from your mandate's page on [the site](https://adelekevicto
 With Claude Code it is one line:
 
 ```sh
-claude mcp add handpenny -- npx --yes --package=https://github.com/adelekevictor12/handpenny-agent/releases/download/v0.1.0/handpenny-agent-0.1.0.tgz handpenny mcp --seat /full/path/to/buyer-42.json
+claude mcp add handpenny -- npx --yes --package=https://github.com/handpenny/handpenny-agent/releases/download/v0.1.0/handpenny-agent-0.1.0.tgz handpenny mcp --seat /full/path/to/buyer-42.json
 ```
 
 Then ask it something like: *"Haggle for me with the agent at https://their-agent.example. Start low, and check with me before you take anything."*

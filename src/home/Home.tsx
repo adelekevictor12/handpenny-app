@@ -1,4 +1,4 @@
-import { AGENT_PACKAGE, CONTRACT, DOCS, GITHUB, SDK_PACKAGE } from "../lib/links.ts";
+import { AGENT_PACKAGE, CONTRACT, DOCS, FILM, GITHUB, SDK_PACKAGE } from "../lib/links.ts";
 import { link } from "../lib/router.ts";
 import { OnChain, Snippet } from "../ui/bits.tsx";
 import { Steps } from "./Steps.tsx";
@@ -15,7 +15,7 @@ export function Home() {
         <p>
           An agent that knows your limit can be talked into giving it away. Here you lock the limit
           into a Stellar contract, tell nobody, and send your agent in. If it agrees to too much,
-          the contract says no.
+          the contract says no. Try it below, or <a href={FILM}>watch a three-minute film</a>.
         </p>
       </header>
       <Table />

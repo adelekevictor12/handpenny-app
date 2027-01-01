@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, rmSync } from "node:fs";
 import { type DefaultTheme, defineConfig } from "vitepress";
 
 /** The same two settings as the app. The docs live next to it, under `docs/`. */
@@ -41,6 +41,8 @@ export default defineConfig({
     ["meta", { property: "og:image", content: `${app}social.png` }],
   ],
   vite: { publicDir: "../public" },
+  // The app has the film already, and one copy on the site is enough.
+  buildEnd: ({ outDir }) => rmSync(`${outDir}/demo.mp4`, { force: true }),
   themeConfig: {
     logo: "/mark.svg",
     siteTitle: "Handsel docs",

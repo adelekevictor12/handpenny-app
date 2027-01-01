@@ -1,6 +1,7 @@
 /** Addresses of things outside this app, in one place. */
 export const GITHUB = "https://github.com/adelekevictor12";
 export const DOCS = `${import.meta.env.BASE_URL}docs/`;
+export const FILM = `${import.meta.env.BASE_URL}demo.mp4`;
 export const EXPLORER = "https://stellar.expert/explorer/testnet";
 
 const RELEASE = `${GITHUB}/handsel-agent/releases/download/v0.1.0`;

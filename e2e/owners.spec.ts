@@ -71,9 +71,9 @@ test("two agents haggle with seat files from the site", async ({ someone }, info
   }
 });
 
-/** The `handsel` command from the agent package that this site tells people to use. */
+/** The `handpenny` command from the agent package that this site tells people to use. */
 function agent(args: string[]) {
-  const bin = "node_modules/@handsel/agent/dist/cli/main.js";
+  const bin = "node_modules/@handpenny/agent/dist/cli/main.js";
   const child: ChildProcess = spawn(process.execPath, [bin, ...args], {
     stdio: ["ignore", "pipe", "pipe"],
   });

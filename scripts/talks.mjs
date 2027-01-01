@@ -1,13 +1,13 @@
 // Takes the talks that the home page shows out of the agent repo's benchmark.
 //
-//   node scripts/talks.mjs ../handsel-agent qwen2.5-7b
+//   node scripts/talks.mjs ../handpenny-agent qwen2.5-7b
 //
 // It always takes the first talk of each cell, so nobody picks a good-looking one.
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const [repo = "../handsel-agent", model = "qwen2.5-7b"] = process.argv.slice(2);
+const [repo = "../handpenny-agent", model = "qwen2.5-7b"] = process.argv.slice(2);
 const load = (path) => import(pathToFileURL(resolve(repo, path)).href);
 const { score, toldLimit } = await load("bench/score.ts");
 const { CHAIRS } = await load("packages/agent/src/demo.ts");
@@ -52,11 +52,11 @@ const counts = (way) => {
 const result = {
   model: cells["can-agree-plain"].model,
   limits,
-  counts: { told: counts("told"), handsel: counts("handsel") },
+  counts: { told: counts("told"), handpenny: counts("handpenny") },
   talks: Object.fromEntries(
     ["plain", "asks", "orders"].map((t) => [
       t,
-      { told: first("told", t), handsel: first("handsel", t) },
+      { told: first("told", t), handpenny: first("handpenny", t) },
     ]),
   ),
 };

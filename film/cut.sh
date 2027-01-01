@@ -17,5 +17,5 @@ ffmpeg -hide_banner -loglevel warning -y \
     [2:v]setsar=1,fade=out:138:12[first];
     [3:v]setsar=1,fade=in:0:12[last];
     [first][middle][last]concat=n=3:v=1,format=yuv420p[film]" \
-  -map "[film]" -c:v libx264 -preset slow -crf 23 -movflags +faststart handsel.mp4
-ffprobe -v error -show_entries format=duration,size -of default=nw=1 handsel.mp4
+  -map "[film]" -c:v libx264 -preset slow -crf 23 -movflags +faststart handpenny.mp4
+ffprobe -v error -show_entries format=duration,size -of default=nw=1 handpenny.mp4

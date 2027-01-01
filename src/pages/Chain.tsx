@@ -1,6 +1,6 @@
 /** Everything that has happened on the contract, newest first. */
-import { type Bargain, type Mandate, TESTNET, type TokenInfo } from "@handsel/sdk";
-import { handsel, money, useLoad } from "../lib/chain.ts";
+import { type Bargain, type Mandate, TESTNET, type TokenInfo } from "@handpenny/sdk";
+import { handpenny, money, useLoad } from "../lib/chain.ts";
 import { link } from "../lib/router.ts";
 import { plural, when } from "../lib/words.ts";
 import { OnChain } from "../ui/bits.tsx";
@@ -13,10 +13,10 @@ const last = (count: number) => Array.from({ length: Math.min(count, SHOWN) }, (
 
 export function Chain() {
   const { data, error } = useLoad(async () => {
-    const counts = await handsel.counts();
+    const counts = await handpenny.counts();
     const [mandates, bargains] = await Promise.all([
-      handsel.mandates(last(counts.mandates)),
-      handsel.bargains(last(counts.bargains)),
+      handpenny.mandates(last(counts.mandates)),
+      handpenny.bargains(last(counts.bargains)),
     ]);
     const addresses = new Set([
       ...mandates.map((m) => m.table.token),
@@ -24,7 +24,7 @@ export function Chain() {
     ]);
     const tokens = new Map<string, TokenInfo>();
     await Promise.all(
-      [...addresses].map(async (address) => tokens.set(address, await handsel.token(address))),
+      [...addresses].map(async (address) => tokens.set(address, await handpenny.token(address))),
     );
     return { counts, mandates, bargains, tokens };
   }, "chain");

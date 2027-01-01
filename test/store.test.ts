@@ -1,4 +1,4 @@
-import { TESTNET } from "@handsel/sdk";
+import { TESTNET } from "@handpenny/sdk";
 import { beforeEach, expect, test, vi } from "vitest";
 import type { KeptMandate } from "../src/lib/store.ts";
 
@@ -60,14 +60,14 @@ test("a backup adds what is missing and changes nothing that is here", async () 
 
 test("a file that is something else is refused", async () => {
   const { backup, restore } = await open();
-  expect(() => restore("not json")).toThrow("not a Handsel backup");
-  expect(() => restore("{}")).toThrow("not a Handsel backup");
+  expect(() => restore("not json")).toThrow("not a Handpenny backup");
+  expect(() => restore("{}")).toThrow("not a Handpenny backup");
   const other = backup().replace(TESTNET.contract, "CANOTHER");
-  expect(() => restore(other)).toThrow("another Handsel contract");
+  expect(() => restore(other)).toThrow("another Handpenny contract");
 });
 
 test("a broken shelf starts empty instead of breaking the site", async () => {
-  shelf.set(`handsel:${TESTNET.contract}`, "{ broken");
+  shelf.set(`handpenny:${TESTNET.contract}`, "{ broken");
   const { backup } = await open();
   expect(JSON.parse(backup()).mandates).toEqual([]);
 });

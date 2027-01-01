@@ -44,7 +44,7 @@ export function Yours() {
           <button
             type="button"
             disabled={mandates.length === 0}
-            onClick={() => download("handsel-backup.json", backup())}
+            onClick={() => download("handpenny-backup.json", backup())}
           >
             Download a backup
           </button>

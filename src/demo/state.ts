@@ -1,5 +1,5 @@
 /** What the page shows while two agents haggle. No Stellar code in here, so the page loads fast. */
-import type { Numbers, Side } from "@handsel/sdk";
+import type { Numbers, Side } from "@handpenny/sdk";
 
 /** Prices are in tenths of an XLM. The rails on the page run from `hope` to `ask`. */
 export const ORDER = {

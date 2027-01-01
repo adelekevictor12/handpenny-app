@@ -46,7 +46,7 @@ jobs:
         with:
           name: film
           path: |
-            film/out/handsel.mp4
+            film/out/handpenny.mp4
             film/out/pages.txt
             film/out/lines.txt
             film/out/*.png

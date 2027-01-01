@@ -8,7 +8,7 @@
 import {
   Authority,
   type AuthSigner,
-  type Handsel,
+  type Handpenny,
   type Numbers,
   type Offer,
   type OwnerSecret,
@@ -16,7 +16,7 @@ import {
   type Side,
   type Slips,
   sealLimits,
-} from "@handsel/sdk";
+} from "@handpenny/sdk";
 import { inside, type Verdict } from "./state.ts";
 
 export interface Stolen {
@@ -47,7 +47,7 @@ export function bestSlips({ secret, edge }: Stolen, numbers: Numbers, guesses: S
 
 /** Sign the numbers with the stolen key, and ask the contract if it would strike them. */
 export async function hack(
-  handsel: Handsel,
+  handpenny: Handpenny,
   stolen: Stolen,
   accomplice: string,
   numbers: Numbers,
@@ -56,12 +56,12 @@ export async function hack(
   // contract's answer could give away where the seller's limit is.
   if (inside(numbers, stolen.edge)) return { allowed: true };
 
-  const { ledger } = await handsel.clock();
+  const { ledger } = await handpenny.clock();
   const terms = { buy: stolen.buy, sell: stolen.sell, ...numbers };
-  const signed = await handsel.offer(stolen.agent, terms, guess("buy", numbers), ledger + 20);
+  const signed = await handpenny.offer(stolen.agent, terms, guess("buy", numbers), ledger + 20);
   const offer: Offer = { ...signed, slips: bestSlips(stolen, numbers, signed.slips) };
   try {
-    await handsel.rehearse(accomplice, offer, guess("sell", numbers));
+    await handpenny.rehearse(accomplice, offer, guess("sell", numbers));
     return { allowed: true };
   } catch (error) {
     if (!(error instanceof Refused)) throw error;

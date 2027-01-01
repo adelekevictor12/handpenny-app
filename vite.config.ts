@@ -37,8 +37,8 @@ const finish: Plugin = {
   }),
 };
 
-/** Work on the app and the agent together: HANDSEL_AGENT=../handsel-agent npm run dev */
-const agent = process.env.HANDSEL_AGENT;
+/** Work on the app and the agent together: HANDPENNY_AGENT=../handpenny-agent npm run dev */
+const agent = process.env.HANDPENNY_AGENT;
 const source = (path: string) => resolve(agent ?? "", "packages", path);
 
 export default defineConfig({
@@ -47,9 +47,9 @@ export default defineConfig({
   resolve: {
     alias: agent
       ? [
-          { find: /^@handsel\/sdk$/, replacement: source("sdk/src/index.ts") },
-          { find: /^@handsel\/agent$/, replacement: source("agent/src/index.ts") },
-          { find: /^@handsel\/agent\/claude$/, replacement: source("agent/src/claude.ts") },
+          { find: /^@handpenny\/sdk$/, replacement: source("sdk/src/index.ts") },
+          { find: /^@handpenny\/agent$/, replacement: source("agent/src/index.ts") },
+          { find: /^@handpenny\/agent\/claude$/, replacement: source("agent/src/claude.ts") },
         ]
       : [],
   },

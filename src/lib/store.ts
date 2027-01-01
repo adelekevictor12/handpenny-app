@@ -2,8 +2,8 @@
  * What this browser keeps for an owner: test keys, sealed limits and the words
  * behind a hash. It stays in local storage and is never sent anywhere.
  */
-import type { Plan } from "@handsel/agent";
-import { type Numbers, type OwnerSecretJson, TESTNET } from "@handsel/sdk";
+import type { Plan } from "@handpenny/agent";
+import { type Numbers, type OwnerSecretJson, TESTNET } from "@handpenny/sdk";
 import { useSyncExternalStore } from "react";
 
 export interface KeptMandate {
@@ -26,7 +26,7 @@ interface Kept {
   mandates: KeptMandate[];
 }
 
-const SHELF = `handsel:${TESTNET.contract}`;
+const SHELF = `handpenny:${TESTNET.contract}`;
 const EMPTY: Kept = { version: 1, contract: TESTNET.contract, keys: {}, mandates: [] };
 const listeners = new Set<() => void>();
 
@@ -34,10 +34,10 @@ const listeners = new Set<() => void>();
 function read(text: string): Kept {
   const kept = JSON.parse(text) as Partial<Kept>;
   if (kept.version !== 1 || typeof kept.keys !== "object" || !Array.isArray(kept.mandates)) {
-    throw new Error("this is not a Handsel backup");
+    throw new Error("this is not a Handpenny backup");
   }
   if (kept.contract !== TESTNET.contract) {
-    throw new Error("this backup is for another Handsel contract");
+    throw new Error("this backup is for another Handpenny contract");
   }
   return kept as Kept;
 }
@@ -88,7 +88,7 @@ export function restore(text: string): void {
   try {
     from = read(text);
   } catch (error) {
-    throw error instanceof SyntaxError ? new Error("this is not a Handsel backup") : error;
+    throw error instanceof SyntaxError ? new Error("this is not a Handpenny backup") : error;
   }
   const here = new Set(kept.mandates.map(({ id }) => id));
   save({

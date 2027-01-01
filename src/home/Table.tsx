@@ -283,7 +283,7 @@ function Struck({
         <span className={state === "paid" ? "paid" : state === "split" ? "split" : "held"} />
       </div>
       <p>
-        {deposit} went to the seller at the handshake. That first payment is the <i>handsel</i>.{" "}
+        {deposit} went to the seller at the handshake. That first payment is the <i>handpenny</i>.{" "}
         {state === "paid" && `The other ${held} followed when you accepted the chairs.`}
         {state === "split" && `The other ${held} was split in half, as you both agreed.`}
         {!over && `The contract holds the other ${held}.`}

@@ -17,7 +17,7 @@ import { pathToFileURL } from "node:url";
 import { chromium, type Locator } from "@playwright/test";
 
 const {
-  BASE_URL = "https://adelekevictor12.github.io/handsel-app/",
+  BASE_URL = "https://adelekevictor12.github.io/handpenny-app/",
   MODEL,
   BROWSER_CHANNEL,
 } = process.env;
@@ -189,7 +189,7 @@ await page.goto("");
 await show(page.locator("#twice"));
 await say("Does it help? We let the same small model haggle 60 times each way.", 4500);
 await show(page.locator("table.counts"), 260);
-await say("Told its limits, it closed 41 deals past them. Speaking for Handsel, none.", 7000);
+await say("Told its limits, it closed 41 deals past them. Speaking for Handpenny, none.", 7000);
 await page.screencast.stop();
 const end = Date.now();
 

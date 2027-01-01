@@ -1,5 +1,5 @@
 /** One mandate: what it is about, and what its owner can do with it. */
-import { seatFile } from "@handsel/agent";
+import { seatFile } from "@handpenny/agent";
 import {
   Authority,
   encodeAuthority,
@@ -9,10 +9,10 @@ import {
   PastLimit,
   secretFromJson,
   type TokenInfo,
-} from "@handsel/sdk";
+} from "@handpenny/sdk";
 import { Keypair } from "@stellar/stellar-sdk";
 import { type FormEvent, useState } from "react";
-import { handsel, ledgerIn, terms, useLoad, useWork } from "../lib/chain.ts";
+import { handpenny, ledgerIn, terms, useLoad, useWork } from "../lib/chain.ts";
 import { AGENT_PACKAGE } from "../lib/links.ts";
 import { link, shareable } from "../lib/router.ts";
 import { signerFor } from "../lib/signers.ts";
@@ -35,9 +35,9 @@ const HOUR = 3600;
 
 export function MandatePage({ id, other }: { id: number; other: string | null }) {
   const { data, error, reload } = useLoad(async () => {
-    const mandate = await handsel.mandate(id);
+    const mandate = await handpenny.mandate(id);
     if (!mandate) throw new Error(`there is no mandate ${id}. It may have ended long ago`);
-    return { mandate, token: await handsel.token(mandate.table.token) };
+    return { mandate, token: await handpenny.token(mandate.table.token) };
   }, `mandate ${id}`);
   const mine = useKept().mandates.find((each) => each.id === id);
   if (!data) return <Waiting error={error} what={`mandate ${id}`} />;
@@ -144,7 +144,7 @@ function Owner({
             disabled={busy !== undefined}
             onClick={() =>
               run("Closing the mandate", async () => {
-                await handsel.revoke(await signerFor(mandate.owner), mandate.id);
+                await handpenny.revoke(await signerFor(mandate.owner), mandate.id);
                 await reload();
               })
             }
@@ -160,7 +160,7 @@ function Owner({
 /** Hand the agent its seat. */
 function Agent({ mandate, mine }: OwnerProps) {
   const name = `${mandate.side === "buy" ? "buyer" : "seller"}-${mandate.id}.json`;
-  const command = (rest: string) => `npx --yes --package=${AGENT_PACKAGE} handsel ${rest}`;
+  const command = (rest: string) => `npx --yes --package=${AGENT_PACKAGE} handpenny ${rest}`;
   const save = () => {
     const authority = Authority.grant(secretFromJson(mine.secret), mine.edge);
     const { agentKey, plan, brief } = mine;
@@ -169,12 +169,12 @@ function Agent({ mandate, mine }: OwnerProps) {
   };
   const assistant = {
     mcpServers: {
-      handsel: {
+      handpenny: {
         command: "npx",
         args: [
           "--yes",
           `--package=${AGENT_PACKAGE}`,
-          "handsel",
+          "handpenny",
           "mcp",
           "--seat",
           `/full/path/to/${name}`,
@@ -268,7 +268,7 @@ function MakeOffer({ mandate, token, mine, other }: OwnerProps & { other: string
     void run("Signing", async () => {
       const numbers = readTyped(value, step, token);
       const id = Number(partner);
-      const theirs = Number.isInteger(id) && id > 0 ? await handsel.mandate(id) : undefined;
+      const theirs = Number.isInteger(id) && id > 0 ? await handpenny.mandate(id) : undefined;
       if (!theirs) throw new Error("there is no mandate with that number");
       if (theirs.side === mandate.side) throw new Error(`mandate ${id} is on your own side`);
       let authority: Authority;
@@ -278,8 +278,8 @@ function MakeOffer({ mandate, token, mine, other }: OwnerProps & { other: string
         throw new Error("that is past the limits you sealed");
       }
       const [buy, sell] = mandate.side === "buy" ? [mandate.id, id] : [id, mandate.id];
-      const clock = await handsel.clock();
-      const signed = await handsel.offer(
+      const clock = await handpenny.clock();
+      const signed = await handpenny.offer(
         keypairSigner(Keypair.fromSecret(mine.agentKey)),
         { buy, sell, ...numbers },
         authority,

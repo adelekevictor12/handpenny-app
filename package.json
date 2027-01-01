@@ -1,5 +1,5 @@
 {
-  "name": "handsel-app",
+  "name": "handpenny-app",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -34,8 +34,8 @@
   "dependencies": {
     "@fontsource-variable/public-sans": "^6.0.2",
     "@fontsource/zilla-slab": "^6.0.0",
-    "@handsel/agent": "https://github.com/adelekevictor12/handsel-agent/releases/download/v0.1.0/handsel-agent-0.1.0.tgz",
-    "@handsel/sdk": "https://github.com/adelekevictor12/handsel-agent/releases/download/v0.1.0/handsel-sdk-0.1.0.tgz",
+    "@handpenny/agent": "https://github.com/adelekevictor12/handpenny-agent/releases/download/v0.1.0/handpenny-agent-0.1.0.tgz",
+    "@handpenny/sdk": "https://github.com/adelekevictor12/handpenny-agent/releases/download/v0.1.0/handpenny-sdk-0.1.0.tgz",
     "@stellar/varial-sdk": "^7.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

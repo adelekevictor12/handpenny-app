@@ -1,7 +1,7 @@
 /** Who signs for an owner: a test key in this browser, or the Varial wallet. */
-import { type AuthSigner, keypairSigner, TESTNET } from "@handsel/sdk";
+import { type AuthSigner, keypairSigner, TESTNET } from "@handpenny/sdk";
 import { Keypair, type xdr } from "@stellar/stellar-sdk";
-import { handsel } from "./chain.ts";
+import { handpenny } from "./chain.ts";
 import { keepKey, keyOf } from "./store.ts";
 import { short } from "./words.ts";
 
@@ -9,7 +9,7 @@ import { short } from "./words.ts";
 export async function newTestAccount(): Promise<AuthSigner> {
   const key = Keypair.random();
   keepKey(key.publicKey(), key.secret());
-  await handsel.fund(key.publicKey());
+  await handpenny.fund(key.publicKey());
   return keypairSigner(key);
 }
 

@@ -1,6 +1,6 @@
 /** The documentation must not drift away from the code it describes. */
 import { readdirSync, readFileSync } from "node:fs";
-import { errorTable, TESTNET } from "@handsel/sdk";
+import { errorTable, TESTNET } from "@handpenny/sdk";
 import { expect, test } from "vitest";
 import { AGENT_PACKAGE, SDK_PACKAGE } from "../src/lib/links.ts";
 
@@ -27,7 +27,7 @@ test("the list of errors is the SDK's own", () => {
 
 test("the first program is the one in the SDK's README, which is run on testnet every day", () => {
   const program = (text: string) => /```js\n(import \{\n {2}Authority[\s\S]+?)```/.exec(text)?.[1];
-  const tested = program(read("node_modules/@handsel/sdk/README.md"));
+  const tested = program(read("node_modules/@handpenny/sdk/README.md"));
   expect(tested).toBeTruthy();
   expect(program(read("docs/sdk/start.md"))).toBe(tested);
 });

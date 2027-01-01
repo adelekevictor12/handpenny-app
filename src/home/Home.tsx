@@ -5,7 +5,7 @@ import { Steps } from "./Steps.tsx";
 import { Table } from "./Table.tsx";
 import { Twice } from "./Twice.tsx";
 
-const CONTRACTS = `${GITHUB}/handsel-contracts`;
+const CONTRACTS = `${GITHUB}/handpenny-contracts`;
 
 export function Home() {
   return (
@@ -45,7 +45,7 @@ function Use() {
         <div>
           <h3>In a terminal</h3>
           <p>Two agents make their accounts, haggle, and strike a bargain on the test network.</p>
-          <Snippet text={`npx --yes --package=${AGENT_PACKAGE} handsel demo`} />
+          <Snippet text={`npx --yes --package=${AGENT_PACKAGE} handpenny demo`} />
         </div>
         <div>
           <h3>With your own assistant</h3>

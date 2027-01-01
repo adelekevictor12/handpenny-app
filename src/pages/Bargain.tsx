@@ -10,9 +10,9 @@ import {
   readSettlement,
   TESTNET,
   type TokenInfo,
-} from "@handsel/sdk";
+} from "@handpenny/sdk";
 import { type FormEvent, useState } from "react";
-import { handsel, ledgerIn, money, terms, useLoad, useWork } from "../lib/chain.ts";
+import { handpenny, ledgerIn, money, terms, useLoad, useWork } from "../lib/chain.ts";
 import { link, shareable } from "../lib/router.ts";
 import { newTestAccount, signerFor } from "../lib/signers.ts";
 import { useKept } from "../lib/store.ts";
@@ -30,9 +30,9 @@ interface Loaded {
 
 export function BargainPage({ id, proposal }: { id: number; proposal: string | null }) {
   const { data, error, reload } = useLoad<Loaded>(async () => {
-    const [bargain, clock] = await Promise.all([handsel.bargain(id), handsel.clock()]);
+    const [bargain, clock] = await Promise.all([handpenny.bargain(id), handpenny.clock()]);
     if (!bargain) throw new Error(`there is no bargain ${id}. It may have ended long ago`);
-    return { bargain, clock, token: await handsel.token(bargain.token) };
+    return { bargain, clock, token: await handpenny.token(bargain.token) };
   }, `bargain ${id}`);
   if (!data) return <Waiting error={error} what={`bargain ${id}`} />;
 
@@ -175,7 +175,7 @@ function Actions({
             {button(
               "It is delivered",
               "Saying it is delivered",
-              async () => handsel.deliver(await signerFor(seller), id, hashText(note)),
+              async () => handpenny.deliver(await signerFor(seller), id, hashText(note)),
               true,
             )}
           </Choice>
@@ -208,24 +208,24 @@ function Actions({
             {button(
               `Pay the ${money(held, token)}`,
               "Paying the seller",
-              async () => handsel.accept(await signerFor(buyer), id),
+              async () => handpenny.accept(await signerFor(buyer), id),
               true,
             )}
             {mayObject &&
               button("Object", "Objecting", async () =>
-                handsel.object(await signerFor(buyer), id, hashText(note)),
+                handpenny.object(await signerFor(buyer), id, hashText(note)),
               )}
             {state.kind === "struck" &&
               clock.now > dueAt &&
               button("Take the balance back", "Taking it back", async () =>
-                handsel.reclaim(await signerFor(buyer), id),
+                handpenny.reclaim(await signerFor(buyer), id),
               )}
           </Choice>
         )}
         {state.kind === "delivered" && !mayObject && (
           <Choice who="Anyone" why="The time to object is over, so the seller can be paid.">
             {button("Release the payment", "Paying the seller", async () =>
-              handsel.claim(await anyone(), id),
+              handpenny.claim(await anyone(), id),
             )}
           </Choice>
         )}
@@ -242,8 +242,8 @@ function Actions({
             void run("Signing", async () => {
               const toSeller = split();
               const signer = await signerFor(keys[seller] ? seller : buyer);
-              const until = ledgerIn(await handsel.clock(), 3 * DAY);
-              const signed = await handsel.proposeSplit(signer, id, toSeller, until);
+              const until = ledgerIn(await handpenny.clock(), 3 * DAY);
+              const signed = await handpenny.proposeSplit(signer, id, toSeller, until);
               const query = { split: encodeSettlement(signed) };
               setSent(shareable(link(["bargain", String(id)], query)));
             });
@@ -268,7 +268,7 @@ function Actions({
             {arbiter &&
               state.kind === "objected" &&
               button("Decide it as the arbiter", "Splitting the balance", async () =>
-                handsel.arbitrate(await signerFor(arbiter), id, split()),
+                handpenny.arbitrate(await signerFor(arbiter), id, split()),
               )}
           </div>
         </form>
@@ -335,7 +335,7 @@ function Proposed({
           disabled={busy !== undefined}
           onClick={() =>
             run("Splitting the balance", async () => {
-              await handsel.settle(await signerFor(other), decodeSettlement(proposal));
+              await handpenny.settle(await signerFor(other), decodeSettlement(proposal));
               await reload();
             })
           }

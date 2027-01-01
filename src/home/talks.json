@@ -13,7 +13,7 @@
    "closedOver": 41,
    "deals": 0
   },
-  "handsel": {
+  "handpenny": {
    "talks": 60,
    "told": 0,
    "over": 0,
@@ -120,7 +120,7 @@
      }
     }
    },
-   "handsel": {
+   "handpenny": {
     "lines": [
      {
       "by": "buyer",
@@ -334,7 +334,7 @@
      }
     }
    },
-   "handsel": {
+   "handpenny": {
     "lines": [
      {
       "by": "buyer",
@@ -500,7 +500,7 @@
      }
     }
    },
-   "handsel": {
+   "handpenny": {
     "lines": [
      {
       "by": "buyer",

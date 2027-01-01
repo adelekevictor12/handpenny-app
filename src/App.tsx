@@ -26,7 +26,7 @@ export function App() {
       <nav className="top" aria-label="Main">
         <a className="logo" href={link([])}>
           <img src={`${import.meta.env.BASE_URL}mark.svg`} alt="" width="36" height="36" />
-          Handsel
+          Handpenny
         </a>
         {TABS.map(([name, words]) => (
           <a key={name} href={link([name])} aria-current={page === name ? "page" : undefined}>
@@ -46,20 +46,20 @@ export function App() {
       </main>
       <footer>
         <p>
-          <b>Handsel has not been audited. It runs on Stellar’s test network, with play money.</b>
+          <b>Handpenny has not been audited. It runs on Stellar’s test network, with play money.</b>
         </p>
         <ul>
           <li>
             <a href={DOCS}>Documentation</a>
           </li>
           <li>
-            <a href={`${GITHUB}/handsel-contracts`}>Contract</a>
+            <a href={`${GITHUB}/handpenny-contracts`}>Contract</a>
           </li>
           <li>
-            <a href={`${GITHUB}/handsel-agent`}>Agent and SDK</a>
+            <a href={`${GITHUB}/handpenny-agent`}>Agent and SDK</a>
           </li>
           <li>
-            <a href={`${GITHUB}/handsel-app`}>This site</a>
+            <a href={`${GITHUB}/handpenny-app`}>This site</a>
           </li>
         </ul>
       </footer>

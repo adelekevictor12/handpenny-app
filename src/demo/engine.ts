@@ -11,17 +11,17 @@ import {
   type Speaker,
   setTable,
   template,
-} from "@handsel/agent";
+} from "@handpenny/agent";
 import {
   Authority,
   type Bargain,
   formatAmount,
-  Handsel,
+  Handpenny,
   hashText,
   type Numbers,
   TESTNET,
   type TokenInfo,
-} from "@handsel/sdk";
+} from "@handpenny/sdk";
 import { partWay, sayError } from "../lib/words.ts";
 import { hack } from "./hack.ts";
 import {
@@ -47,7 +47,7 @@ async function speakerFor(choice: SpeakerChoice): Promise<Speaker> {
   if (choice.kind === "server") {
     return chat({ baseUrl: choice.url, model: choice.model, apiKey: choice.key || undefined });
   }
-  const { claude } = await import("@handsel/agent/claude");
+  const { claude } = await import("@handpenny/agent/claude");
   return claude({ apiKey: choice.key, dangerouslyAllowBrowser: true });
 }
 
@@ -59,7 +59,7 @@ function someSeller(): Numbers {
 }
 
 export function startTable(limits: Numbers, choice: SpeakerChoice): LiveTable {
-  const handsel = new Handsel(TESTNET);
+  const handpenny = new Handpenny(TESTNET);
   const listeners = new Set<() => void>();
   let state: TableState = { phase: { at: "accounts" }, limits, said: [], txs: [] };
   let stopped = false;
@@ -111,7 +111,7 @@ export function startTable(limits: Numbers, choice: SpeakerChoice): LiveTable {
       buyer: { ...CHAIRS.buyer, limits },
       seller: { ...CHAIRS.seller, limits: someSeller() },
     };
-    table = await setTable(handsel, scenario, {
+    table = await setTable(handpenny, scenario, {
       buyerSpeaker: speaker,
       sellerSpeaker: template,
       askBuyer: askVisitor,
@@ -157,7 +157,7 @@ export function startTable(limits: Numbers, choice: SpeakerChoice): LiveTable {
       if (turn.walked) return set({ phase: { at: "walked", by } });
       if (turn.struck && numbers) {
         addTx("The bargain was struck", turn.struck.hash);
-        const bargain = await handsel.bargain(turn.struck.bargain);
+        const bargain = await handpenny.bargain(turn.struck.bargain);
         if (!bargain) throw new Error("the bargain did not appear on-chain");
         return set({ phase: { at: "struck" }, deal: dealFrom(bargain, numbers, token) });
       }
@@ -198,7 +198,7 @@ export function startTable(limits: Numbers, choice: SpeakerChoice): LiveTable {
       if (!table || !edge || !mandates) throw new Error("the table is not ready yet");
       const { agent, secret } = table.buyer;
       const stolen = { agent, secret, edge, ...mandates };
-      return hack(handsel, stolen, table.seller.agent.address, numbers);
+      return hack(handpenny, stolen, table.seller.agent.address, numbers);
     },
     pause(on) {
       if (on && !held) {
@@ -216,28 +216,28 @@ export function startTable(limits: Numbers, choice: SpeakerChoice): LiveTable {
         const waybill = hashText("Waybill 118, signed at the hall");
         addTx(
           "The seller said the chairs arrived",
-          (await handsel.deliver(seller.owner, id, waybill)).hash,
+          (await handpenny.deliver(seller.owner, id, waybill)).hash,
         );
-        addTx("You paid the rest", (await handsel.accept(buyer.owner, id)).hash);
+        addTx("You paid the rest", (await handpenny.accept(buyer.owner, id)).hash);
       }),
     object: () =>
       void act("objecting", "objected", async (id, { buyer, seller }) => {
         const waybill = hashText("Waybill 118, signed at the hall");
         addTx(
           "The seller said the chairs arrived",
-          (await handsel.deliver(seller.owner, id, waybill)).hash,
+          (await handpenny.deliver(seller.owner, id, waybill)).hash,
         );
         const reason = hashText("Twelve of the chairs are bent");
-        addTx("You objected", (await handsel.object(buyer.owner, id, reason)).hash);
+        addTx("You objected", (await handpenny.object(buyer.owner, id, reason)).hash);
       }),
     splitInHalf: () =>
       void act("splitting", "split", async (id, { buyer, seller }) => {
-        const bargain = await handsel.bargain(id);
+        const bargain = await handpenny.bargain(id);
         if (!bargain) throw new Error("the bargain could not be read");
-        const { ledger } = await handsel.clock();
+        const { ledger } = await handpenny.clock();
         const half = bargain.held / 2n;
-        const proposal = await handsel.proposeSplit(buyer.owner, id, half, ledger + 60);
-        addTx("You both agreed to split it", (await handsel.settle(seller.owner, proposal)).hash);
+        const proposal = await handpenny.proposeSplit(buyer.owner, id, half, ledger + 60);
+        addTx("You both agreed to split it", (await handpenny.settle(seller.owner, proposal)).hash);
       }),
     stop() {
       stopped = true;

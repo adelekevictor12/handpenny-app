@@ -7,9 +7,9 @@ import {
   PastLimit,
   secretFromJson,
   split,
-} from "@handsel/sdk";
+} from "@handpenny/sdk";
 import { Keypair } from "@stellar/stellar-sdk";
-import { handsel, money, terms, useLoad, useWork } from "../lib/chain.ts";
+import { handpenny, money, terms, useLoad, useWork } from "../lib/chain.ts";
 import { go, link } from "../lib/router.ts";
 import { useKept } from "../lib/store.ts";
 import { duration } from "../lib/words.ts";
@@ -19,11 +19,14 @@ import { Waiting, Work } from "./parts.tsx";
 export function OfferPage({ code }: { code: string }) {
   const { data, error } = useLoad(async () => {
     const offer = decodeOffer(code);
-    const mandate = await handsel.mandate(offer.terms.buy);
+    const mandate = await handpenny.mandate(offer.terms.buy);
     if (!mandate) throw new Error("the buyer’s mandate is gone");
-    const [token, clock] = await Promise.all([handsel.token(mandate.table.token), handsel.clock()]);
+    const [token, clock] = await Promise.all([
+      handpenny.token(mandate.table.token),
+      handpenny.clock(),
+    ]);
     // Everything that can be checked without the buyer's money.
-    const check = await handsel.check(offer).then(
+    const check = await handpenny.check(offer).then(
       (facts) => ({ expires: (facts.expiresLedger - clock.ledger) * 5 }),
       (problem: Error) => ({ problem: problem.message }),
     );
@@ -94,7 +97,7 @@ function Take({ offer, code }: { offer: Offer; code: string }) {
         throw new Error("this is past the limits you sealed, so the contract would refuse it");
       }
       const agent = keypairSigner(Keypair.fromSecret(mine.agentKey));
-      const { id } = await handsel.strike(agent, offer, authority);
+      const { id } = await handpenny.strike(agent, offer, authority);
       go(link(["bargain", String(id)]));
     });
   return (

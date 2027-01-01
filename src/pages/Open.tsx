@@ -1,5 +1,5 @@
 /** Open a mandate: say what it is about, seal your limits, and name an agent. */
-import { type Plan, TESTNET_XLM } from "@handsel/agent";
+import { type Plan, TESTNET_XLM } from "@handpenny/agent";
 import {
   Authority,
   hashText,
@@ -11,10 +11,10 @@ import {
   secretToJson,
   type Table,
   type TokenInfo,
-} from "@handsel/sdk";
+} from "@handpenny/sdk";
 import { Keypair } from "@stellar/stellar-sdk";
 import { type FormEvent, useState } from "react";
-import { handsel, useWork } from "../lib/chain.ts";
+import { handpenny, useWork } from "../lib/chain.ts";
 import { go, link } from "../lib/router.ts";
 import { connectWallet, newTestAccount } from "../lib/signers.ts";
 import { keepMandate } from "../lib/store.ts";
@@ -76,7 +76,7 @@ export function Open({ invitation, startWith }: { invitation?: Invitation; start
   const submit = (event: FormEvent) => {
     event.preventDefault();
     void run("Checking the numbers", async (say) => {
-      const token = invitation?.token ?? (await handsel.token(tokenAddress.trim()));
+      const token = invitation?.token ?? (await handpenny.token(tokenAddress.trim()));
       const table: Table = given?.table ?? {
         brief: hashText(brief),
         token: token.address,
@@ -96,16 +96,19 @@ export function Open({ invitation, startWith }: { invitation?: Invitation; start
       const owner = signer === "test" ? await newTestAccount() : await connectWallet();
       const agentKey = Keypair.random();
       say("Giving your agent some test XLM for its fees");
-      const [clock] = await Promise.all([handsel.clock(), handsel.fund(agentKey.publicKey())]);
+      const [clock] = await Promise.all([handpenny.clock(), handpenny.fund(agentKey.publicKey())]);
       const expiresAt = given?.expiresAt ?? clock.now + Math.round(Number(lasts) * DAY);
 
       if (side === "buy") {
         say("Letting the contract take a payment when a bargain is struck");
         // The highest price this table allows, so the allowance gives no hint.
-        await handsel.approve(owner, token.address, table.step * 10_000n, { ...clock, expiresAt });
+        await handpenny.approve(owner, token.address, table.step * 10_000n, {
+          ...clock,
+          expiresAt,
+        });
       }
       say("Sealing your limits in the contract");
-      const { id } = await handsel.open(owner, {
+      const { id } = await handpenny.open(owner, {
         agent: agentKey.publicKey(),
         side,
         table,

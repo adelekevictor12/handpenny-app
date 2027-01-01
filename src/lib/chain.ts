@@ -2,17 +2,17 @@
 import {
   type Clock,
   formatAmount,
-  Handsel,
+  Handpenny,
   MAX,
   type Numbers,
   parseAmount,
   TESTNET,
   type TokenInfo,
-} from "@handsel/sdk";
+} from "@handpenny/sdk";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { plural, sayError } from "./words.ts";
 
-export const handsel = new Handsel(TESTNET);
+export const handpenny = new Handpenny(TESTNET);
 
 /** Seconds per ledger, to turn "for two days" into a ledger number. */
 const LEDGER_SECS = 5;

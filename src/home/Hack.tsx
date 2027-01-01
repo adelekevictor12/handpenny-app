@@ -1,5 +1,5 @@
 /** "What if my agent is hacked?" Lets the visitor be the thief. */
-import type { Numbers } from "@handsel/sdk";
+import type { Numbers } from "@handpenny/sdk";
 import { useEffect, useRef, useState } from "react";
 import type { LiveTable, Verdict } from "../demo/state.ts";
 import { inWords, sayError } from "../lib/words.ts";

@@ -1,7 +1,7 @@
 import {
   type Authority,
   firstUnproven,
-  type Handsel,
+  type Handpenny,
   keypairSigner,
   type Numbers,
   type Offer,
@@ -9,7 +9,7 @@ import {
   type Slips,
   sealLimits,
   type Terms,
-} from "@handsel/sdk";
+} from "@handpenny/sdk";
 import { Keypair } from "@stellar/stellar-sdk";
 import { expect, test, vi } from "vitest";
 import { bestSlips, hack, type Stolen } from "../src/demo/hack.ts";
@@ -40,7 +40,7 @@ function chain() {
     const field = firstUnproven("buy", seals, offer.slips, offer.terms);
     if (field) throw new Refused(field === "price" ? 20 : field === "deposit" ? 21 : 22);
   });
-  const handsel = {
+  const handpenny = {
     clock: async () => ({ ledger: 100, now: 0 }),
     offer: async (_signer: unknown, terms: Terms, authority: Authority) => ({
       by: "buy",
@@ -50,23 +50,23 @@ function chain() {
     }),
     rehearse,
   };
-  return { handsel: handsel as unknown as Handsel, rehearse };
+  return { handpenny: handpenny as unknown as Handpenny, rehearse };
 }
 
 test("inside the authority nobody is asked, so the answer cannot give the seller away", async () => {
-  const { handsel, rehearse } = chain();
-  expect(await hack(handsel, stolen, "G…", edge)).toEqual({ allowed: true });
+  const { handpenny, rehearse } = chain();
+  expect(await hack(handpenny, stolen, "G…", edge)).toEqual({ allowed: true });
   expect(rehearse).not.toHaveBeenCalled();
 });
 
 test("past the authority the contract refuses, inside the owner's limit or not", async () => {
-  const { handsel } = chain();
-  expect(await hack(handsel, stolen, "G…", { ...edge, price: 1300 })).toMatchObject({
+  const { handpenny } = chain();
+  expect(await hack(handpenny, stolen, "G…", { ...edge, price: 1300 })).toMatchObject({
     allowed: false,
     name: "BuyerPrice",
     within: true,
   });
-  expect(await hack(handsel, stolen, "G…", { ...edge, price: 1800 })).toMatchObject({
+  expect(await hack(handpenny, stolen, "G…", { ...edge, price: 1800 })).toMatchObject({
     allowed: false,
     name: "BuyerPrice",
     within: false,

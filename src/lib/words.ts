@@ -1,5 +1,5 @@
 /** Small pieces of text that appear all over the app. Nothing here loads the Stellar SDK. */
-import type { Bargain, Numbers, Side } from "@handsel/sdk";
+import type { Bargain, Numbers, Side } from "@handpenny/sdk";
 
 /** "GABC...WXYZ" */
 export const short = (id: string) => (id.length > 14 ? `${id.slice(0, 4)}…${id.slice(-4)}` : id);

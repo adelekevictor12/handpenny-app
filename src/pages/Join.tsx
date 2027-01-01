@@ -1,6 +1,6 @@
 /** Answer someone's mandate: the same goods and rules, from the other side. */
-import { hashText } from "@handsel/sdk";
-import { handsel, useLoad } from "../lib/chain.ts";
+import { hashText } from "@handpenny/sdk";
+import { handpenny, useLoad } from "../lib/chain.ts";
 import { Trouble } from "../ui/bits.tsx";
 import { Open } from "./Open.tsx";
 import { Waiting } from "./parts.tsx";
@@ -9,9 +9,9 @@ const same = (a: Uint8Array, b: Uint8Array) => a.every((byte, i) => byte === b[i
 
 export function Join({ id, brief }: { id: number; brief: string | null }) {
   const { data, error } = useLoad(async () => {
-    const mandate = await handsel.mandate(id);
+    const mandate = await handpenny.mandate(id);
     if (!mandate) throw new Error(`there is no mandate ${id}`);
-    return { mandate, token: await handsel.token(mandate.table.token) };
+    return { mandate, token: await handpenny.token(mandate.table.token) };
   }, `join ${id}`);
   if (!data) return <Waiting error={error} what={`mandate ${id}`} />;
 

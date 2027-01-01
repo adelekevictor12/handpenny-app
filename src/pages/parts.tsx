@@ -1,5 +1,5 @@
 /** Pieces that several pages share. */
-import type { Mandate, Numbers, Side, TokenInfo } from "@handsel/sdk";
+import type { Mandate, Numbers, Side, TokenInfo } from "@handpenny/sdk";
 import type { ReactNode } from "react";
 import { money, priceSteps } from "../lib/chain.ts";
 import { duration, LIMIT_WORDS, short } from "../lib/words.ts";

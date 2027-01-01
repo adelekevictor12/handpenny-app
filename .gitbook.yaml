@@ -1,0 +1,6 @@
+# GitBook shows the same pages as https://adelekevictor12.github.io/handsel-app/docs/
+root: ./docs/
+
+structure:
+  readme: index.md
+  summary: SUMMARY.md

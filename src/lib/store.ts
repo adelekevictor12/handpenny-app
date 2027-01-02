@@ -68,6 +68,8 @@ export const useKept = () =>
     () => kept,
   );
 
+export const keptMandate = (id: number) => kept.mandates.find((each) => each.id === id);
+
 export const keyOf = (address: string): string | undefined => kept.keys[address];
 
 export const keepKey = (address: string, secret: string) =>

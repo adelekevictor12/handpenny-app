@@ -36,7 +36,7 @@ function Use() {
           <h3>From this site</h3>
           <p>
             Say what you want to buy or sell, seal your limits, and send the other side a link. You
-            can make offers by hand, or download a seat file for an agent.
+            can send your agent to one seller or to several at once, or make offers by hand.
           </p>
           <a className="button main" href={link(["open"])}>
             Open a mandate

@@ -13,6 +13,7 @@ import {
 import { Keypair } from "@stellar/stellar-sdk";
 import { type FormEvent, useState } from "react";
 import { handpenny, ledgerIn, terms, useLoad, useWork } from "../lib/chain.ts";
+import { type Errand, useErrand } from "../lib/errand.ts";
 import { AGENT_PACKAGE } from "../lib/links.ts";
 import { link, shareable } from "../lib/router.ts";
 import { signerFor } from "../lib/signers.ts";
@@ -30,6 +31,7 @@ import {
   Waiting,
   Work,
 } from "./parts.tsx";
+import { Out, Send } from "./Send.tsx";
 
 const HOUR = 3600;
 
@@ -40,6 +42,7 @@ export function MandatePage({ id, other }: { id: number; other: string | null })
     return { mandate, token: await handpenny.token(mandate.table.token) };
   }, `mandate ${id}`);
   const mine = useKept().mandates.find((each) => each.id === id);
+  const errand = useErrand(id);
   if (!data) return <Waiting error={error} what={`mandate ${id}`} />;
 
   const { mandate, token } = data;
@@ -63,7 +66,17 @@ export function MandatePage({ id, other }: { id: number; other: string | null })
         </p>
       )}
       {mine && open && (
-        <Owner mandate={mandate} token={token} mine={mine} other={other} reload={reload} />
+        <Owner
+          mandate={mandate}
+          token={token}
+          mine={mine}
+          other={other}
+          errand={errand}
+          reload={reload}
+        />
+      )}
+      {mine && !open && errand && (
+        <Out mandate={mandate} token={token} mine={mine} errand={errand} reload={reload} />
       )}
       {!mine && open && (
         <p>
@@ -106,9 +119,14 @@ interface OwnerProps {
 
 function Owner({
   other,
+  errand,
   reload,
   ...props
-}: OwnerProps & { other: string | null; reload: () => Promise<void> }) {
+}: OwnerProps & {
+  other: string | null;
+  errand: Errand | undefined;
+  reload: () => Promise<void>;
+}) {
   const { mandate, token, mine } = props;
   const { step } = mandate.table;
   const { busy, error, run } = useWork();
@@ -131,7 +149,8 @@ function Owner({
           <Snippet text={invite} label="Copy the link" />
         </section>
       )}
-      <Agent {...props} />
+      {errand && <Out {...props} errand={errand} reload={reload} />}
+      {(!errand || errand.end) && <Agent {...props} />}
       <Further {...props} />
       <MakeOffer {...props} other={other} />
       <section>
@@ -158,7 +177,8 @@ function Owner({
 }
 
 /** Hand the agent its seat. */
-function Agent({ mandate, mine }: OwnerProps) {
+function Agent(props: OwnerProps) {
+  const { mandate, mine } = props;
   const name = `${mandate.side === "buy" ? "buyer" : "seller"}-${mandate.id}.json`;
   const command = (rest: string) => `npx --yes --package=${AGENT_PACKAGE} handpenny ${rest}`;
   const save = () => {
@@ -185,12 +205,15 @@ function Agent({ mandate, mine }: OwnerProps) {
   return (
     <section>
       <h2>2. Send your agent</h2>
+      <p>It runs in this tab. It asks you here when it wants to go further than you allowed.</p>
+      <Send {...props} />
+      <h3>Or run it somewhere else</h3>
       <p>
         The seat file is all an agent needs: its key, how far it may go today, and how to bargain.
         Your limits are not in it. Keep it private.
       </p>
       <div className="buttons">
-        <button type="button" className="main" onClick={save}>
+        <button type="button" onClick={save}>
           Download the seat file
         </button>
       </div>

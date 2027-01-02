@@ -75,6 +75,27 @@ When the goal has fallen to a half and the other side still wants more than the 
 
 The owner can send more authority, and then the agent may ask again in a later round. Or the owner says no, and it does not ask again. Either way it goes on with what it has. It never tells the other side that it asked.
 
+## With several at once
+
+An agent can haggle with several others at the same time, all under one mandate. The contract strikes a mandate once, so it can have a signed offer out with everybody and still never agrees twice.
+
+Two rules make the best offer win, and not the quickest agent:
+
+- **The first offer that is good enough is kept in hand.** The others hear that there is a better one, but not whose, and not how much better. They get a minute to offer something better, and then it is struck. If it runs out sooner, they get less time.
+- **Offers go out in order of what they are worth to the owner.** Nobody is offered something worse for the owner while somebody else can still be offered something better.
+
+With one seller, the agent gives ground until they meet. With an offer in hand, it does not go below that one with anybody else. It leaves a talk in which it already offered more.
+
+Three things can go wrong, and each has an answer:
+
+| | |
+|---|---|
+| One of them is slow, or never answers | The others go on after a minute |
+| One of them says that it struck, and did not | The agent looks at the ledger. If there is no bargain, that talk ends and the others go on |
+| Somebody takes an earlier offer of ours while a better one comes in | That is the bargain. A signed offer stays good until it runs out, after about ten minutes |
+
+When it is stuck, it asks the owner once for all the talks, and not while there is an offer to take.
+
 ## When the other side talks nonsense
 
 Only a valid offer earns an offer in return. If a message has no offer in it, or one that does not check out, the agent says what was wrong and repeats its last offer. It gives no new ground for that. After three such messages it leaves. Otherwise anybody could walk it down to the edge of its authority by sending noise.

@@ -3,14 +3,14 @@
 The agent is a command called `handpenny`. It needs [Node.js](https://nodejs.org) 22.18 or later. It is not on npm yet, so it is installed from a release:
 
 ```sh
-npm install --global https://github.com/handpenny/handpenny-agent/releases/download/v0.3.2/handpenny-agent-0.3.2.tgz
+npm install --global https://github.com/handpenny/handpenny-agent/releases/download/v0.4.0/handpenny-agent-0.4.0.tgz
 handpenny --help
 ```
 
 Or run it once without installing anything:
 
 ```sh
-npx --yes --package=https://github.com/handpenny/handpenny-agent/releases/download/v0.3.2/handpenny-agent-0.3.2.tgz handpenny demo
+npx --yes --package=https://github.com/handpenny/handpenny-agent/releases/download/v0.4.0/handpenny-agent-0.4.0.tgz handpenny demo
 ```
 
 ## See two of them haggle
@@ -71,6 +71,22 @@ And send the buyer's agent to it, from any other computer that can reach it:
 handpenny haggle http://localhost:8787 --seat my-seats/buyer.json
 ```
 
+## Several sellers at once
+
+Give `haggle` more than one URL. Your agent talks to all of them at the same time and takes the best offer. To try it, make a few sellers:
+
+```sh
+handpenny seats my-market --sellers 3
+```
+
+It prints the commands to start each of them, and this one for the buyer:
+
+```sh
+handpenny haggle http://localhost:8787 http://localhost:8788 http://localhost:8789 --seat my-market/buyer.json
+```
+
+An agent that is slow does not hold up the others. `--wait` says for how many seconds yours waits for it, and how long the others get to beat an offer that is good enough. It is 60 if you leave it out. [With several at once](haggling.md#with-several-at-once) says how it decides.
+
 ## When it asks you for more
 
 `haggle` stops and asks at the keyboard. Paste a code from your mandate's page, or press Enter to say no:
@@ -97,9 +113,10 @@ Nobody needs a password for that. A code only works if it fits the seal on the c
 |---|---|
 | `handpenny demo [--receipt <file>]` | Two agents haggle and strike a bargain on testnet, and a thief is turned away |
 | `handpenny verify [receipt]` | Check a demo against the ledger |
-| `handpenny seats [folder]` | Make two testnet owners, and a seat file for each one's agent |
+| `handpenny seats [folder] [--sellers 3]` | Make testnet owners, and a seat file for each one's agent. Up to five sellers, one if you leave it out |
 | `handpenny serve --seat <file> [--port 8787]` | Put an agent at a URL |
 | `handpenny haggle <url> --seat <file>` | Send an agent to haggle with the one at a URL |
+| `handpenny haggle <url> <url> … --seat <file> [--wait 60]` | Haggle with several at once, and take the best offer |
 | `handpenny mcp --seat <file>` | Give your own assistant the seat, over MCP |
 | `handpenny raise <url> <code>` | Send an agent more authority from its owner |
 

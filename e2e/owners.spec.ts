@@ -95,12 +95,16 @@ test("a buyer sends their agent from the site to two sellers at once", async ({
     await buyer.getByRole("button", { name: "Send my agent to both" }).click();
     await expect(buyer.getByText("Your agent is haggling")).toBeVisible();
 
-    // It goes on while they look at something else.
-    await buyer.getByRole("link", { name: "Yours" }).click();
-    await buyer.goto(`#/mandate/${buy}`);
-
+    // It goes on while they look at something else, and finds them there when it is stuck.
     // Half way to the buyer's limits is not enough for these sellers.
-    await expect(buyer.getByText("Your agent needs more room")).toBeVisible({ timeout: 90_000 });
+    await buyer.getByRole("link", { name: "Yours" }).click();
+    const notice = buyer.getByRole("link", { name: `mandate ${buy} needs more room` });
+    await expect(notice).toBeVisible({ timeout: 90_000 });
+    await expect(buyer).toHaveTitle("Your agent is asking you");
+    await accessible(buyer);
+    await notice.click();
+    await expect(buyer.getByText("Your agent needs more room")).toBeVisible();
+    await expect(notice).toBeHidden();
     await accessible(buyer);
 
     // Somebody who closes the tab now is asked first, and changes their mind.
@@ -110,6 +114,8 @@ test("a buyer sends their agent from the site to two sellers at once", async ({
     expect(dialog.type()).toBe("beforeunload");
     await dialog.dismiss();
     await buyer.getByRole("button", { name: "Up to my limits" }).click();
+
+    await expect(buyer).not.toHaveTitle("Your agent is asking you");
 
     await expect(buyer.getByText("Your agent came back")).toBeVisible({ timeout: 120_000 });
     await expect(buyer.getByText("The others know that it is over.")).toBeVisible();

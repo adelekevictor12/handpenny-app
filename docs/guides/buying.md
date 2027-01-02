@@ -54,7 +54,7 @@ Or do without an agent. Under **Or make an offer yourself** you sign an offer an
 
 It tells you what the seller wants, how far it may go, and how many offers it has left. It does not know whether you would go further.
 
-If you sent it from the site, the question is on your mandate's page, next to your limits. Let it go half of the way that is left, or up to your limits, or say no. It cannot be taken back, so go in small steps.
+If you sent it from the site, the question is on your mandate's page, next to your limits. On the other pages a bar at the top tells you, and so does the title of the tab. Let it go half of the way that is left, or up to your limits, or say no. It cannot be taken back, so go in small steps.
 
 If it runs somewhere else, enter the new numbers under **Let it go further** on your mandate's page, and send it the code.
 

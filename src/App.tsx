@@ -3,6 +3,7 @@ import { Home } from "./home/Home.tsx";
 import { DOCS, GITHUB } from "./lib/links.ts";
 import { link, useRoute } from "./lib/router.ts";
 import { Busy } from "./ui/bits.tsx";
+import { Notice } from "./ui/Notice.tsx";
 
 const Pages = lazy(() => import("./pages/index.tsx"));
 
@@ -35,6 +36,7 @@ export function App() {
         ))}
         <a href={DOCS}>Docs</a>
       </nav>
+      <Notice here={page === "mandate" ? Number(path[1]) : undefined} />
       <main>
         {page === "" ? (
           <Home />

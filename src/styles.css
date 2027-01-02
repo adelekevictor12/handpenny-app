@@ -316,6 +316,31 @@ nav.top a.logo:hover {
   text-decoration: none;
 }
 
+/* News from an agent that is out. It stays in sight on a long page. */
+.news {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 5;
+  width: min(1180px, 100% - 2 * clamp(1rem, 4vw, 2.5rem));
+  margin-inline: auto;
+  display: grid;
+  gap: 0.5rem;
+}
+.news a {
+  padding: 0.7rem 1.1rem;
+  background: var(--main);
+  color: var(--on-main);
+  border-radius: var(--round);
+  text-decoration: none;
+}
+.news a:hover {
+  background: var(--main-hover);
+}
+.news b {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 footer {
   border-top: 1px solid var(--line);
   margin-top: 6rem;

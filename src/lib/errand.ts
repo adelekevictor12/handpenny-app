@@ -22,6 +22,7 @@ import {
 import { useSyncExternalStore } from "react";
 import { keptFrom } from "./addresses.ts";
 import { handpenny } from "./chain.ts";
+import { announce } from "./news.ts";
 import { type KeptMandate, keepMandate, keptMandate } from "./store.ts";
 import { sayError } from "./words.ts";
 
@@ -122,6 +123,7 @@ export function send(mandate: Mandate, mine: KeptMandate, stalls: Stall[], speak
   };
   errands.set(id, running);
   tell();
+  announce(id);
   const set = (change: Partial<Errand>) => {
     running.state = { ...running.state, ...change };
     tell();
@@ -138,8 +140,10 @@ export function send(mandate: Mandate, mine: KeptMandate, stalls: Stall[], speak
     const answer = await new Promise<Numbers | undefined>((resolve) => {
       running.reply = resolve;
       set({ question: { ...request, who: theirs.id } });
+      announce(id, "asking");
     });
     running.reply = undefined;
+    announce(id);
     set({ question: undefined });
     if (!answer) return undefined;
     keepMandate({ ...(keptMandate(id) ?? mine), edge: answer });
@@ -183,7 +187,11 @@ export function send(mandate: Mandate, mine: KeptMandate, stalls: Stall[], speak
           ? { at: "stopped" }
           : { at: "failed", message: sayError(error) },
     )
-    .then((end) => set({ end, question: undefined }));
+    .then((end) => {
+      set({ end, question: undefined });
+      // Whoever called it back knows already.
+      announce(id, end.at === "stopped" ? undefined : "back");
+    });
 }
 
 /** The owner lets the agent go this far, or says no. */

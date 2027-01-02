@@ -28,6 +28,7 @@ src/lib/
   signers.ts                who signs for an owner: a test key or the Varial wallet
   store.ts                  what this browser keeps for an owner
   errand.ts                 an agent that is out. It goes on while its owner looks at other pages
+  news.ts                   what that agent has to tell its owner, for the bar on every page
   addresses.ts              reads the URLs of other agents that somebody typed
   speaker.ts                makes the speaker that somebody picked: plain sentences or a model
   router.ts                 pages live after the #

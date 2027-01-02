@@ -4,11 +4,9 @@
  */
 import {
   CHAIRS,
-  chat,
   haggle,
   type Negotiator,
   type Request,
-  type Speaker,
   setTable,
   template,
 } from "@handpenny/agent";
@@ -22,6 +20,7 @@ import {
   TESTNET,
   type TokenInfo,
 } from "@handpenny/sdk";
+import { speakerFor } from "../lib/speaker.ts";
 import { partWay, sayError } from "../lib/words.ts";
 import { hack } from "./hack.ts";
 import {
@@ -41,15 +40,6 @@ const FURTHER = 0.8;
 const wait = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
 const hex = (bytes: Uint8Array) =>
   Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
-
-async function speakerFor(choice: SpeakerChoice): Promise<Speaker> {
-  if (choice.kind === "template") return template;
-  if (choice.kind === "server") {
-    return chat({ baseUrl: choice.url, model: choice.model, apiKey: choice.key || undefined });
-  }
-  const { claude } = await import("@handpenny/agent/claude");
-  return claude({ apiKey: choice.key, dangerouslyAllowBrowser: true });
-}
 
 /** Someone who would sell, with limits that nobody is told. Different every time. */
 function someSeller(): Numbers {

@@ -47,19 +47,29 @@ const seal = async (page: Page, share: string) => {
   return Number(/\d+/.exec((await heading.textContent()) ?? "")?.[0]);
 };
 
-/** The buyer opens a mandate, and the seller answers it from the link. */
-export async function sitDown(buyer: Page, seller: Page, share = "0.5") {
+/** The buyer opens a mandate. Gives its number, and the link for a seller. */
+export async function invite(buyer: Page, share = "0.5") {
   await buyer.goto("#/open");
   await buyer.getByLabel("What is it?").fill(BRIEF);
   await accessible(buyer);
   const buy = await seal(buyer, share);
 
   const invitation = buyer.locator("section", { hasText: "Invite the other side" });
-  await seller.goto((await invitation.locator("code").textContent()) ?? "");
+  return { buy, link: (await invitation.locator("code").textContent()) ?? "" };
+}
+
+/** A seller opens the link, and a mandate for the same goods. */
+export async function join(seller: Page, link: string, share = "0.5") {
+  await seller.goto(link);
   await expect(seller.getByText("Someone wants to buy this from you")).toBeVisible();
   await expect(seller.getByText(BRIEF)).toBeVisible();
-  const sell = await seal(seller, share);
-  return { buy, sell };
+  return seal(seller, share);
+}
+
+/** The buyer opens a mandate, and the seller answers it from the link. */
+export async function sitDown(buyer: Page, seller: Page, share = "0.5") {
+  const { buy, link } = await invite(buyer, share);
+  return { buy, sell: await join(seller, link, share) };
 }
 
 /** The seller signs an offer by hand, and the buyer takes it. Ends on the bargain's page. */

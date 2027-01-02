@@ -2,7 +2,7 @@ import { type ChildProcess, spawn } from "node:child_process";
 import { once } from "node:events";
 import { createInterface } from "node:readline";
 import type { Page } from "@playwright/test";
-import { accessible, dealByHand, expect, sitDown, test } from "./people.ts";
+import { accessible, dealByHand, expect, invite, join, sitDown, test } from "./people.ts";
 
 test("two owners strike a bargain by hand, and the buyer pays on delivery", async ({ someone }) => {
   const [buyer, seller] = [await someone(), await someone()];
@@ -48,20 +48,15 @@ test("two agents haggle with seat files from the site", async ({ someone }, info
   const [buyer, seller] = [await someone(), await someone()];
   // All the way to the limits, because nobody is at the keyboard to answer an agent.
   await sitDown(buyer, seller, "1");
-  const seat = async (page: Page, name: string) => {
-    const file = page.waitForEvent("download");
-    await page.getByRole("button", { name: "Download the seat file" }).click();
-    await (await file).saveAs(info.outputPath(name));
-    return info.outputPath(name);
-  };
-  const running = agent(["serve", "--port", "8791", "--seat", await seat(seller, "seller.json")]);
+  const sellers = await seat(seller, info.outputPath("seller.json"));
+  const running = agent(["serve", "--port", "8791", "--seat", sellers]);
   try {
     await running.says("is at http://localhost:8791");
     const sent = agent([
       "haggle",
       "http://localhost:8791",
       "--seat",
-      await seat(buyer, "buyer.json"),
+      await seat(buyer, info.outputPath("buyer.json")),
     ]);
     const bargain = /Bargain (\d+) struck/.exec(await sent.says("struck"))?.[1];
     await buyer.goto(`#/bargain/${bargain}`);
@@ -70,6 +65,58 @@ test("two agents haggle with seat files from the site", async ({ someone }, info
     running.stop();
   }
 });
+
+test("a buyer sends their agent from the site to two sellers at once", async ({
+  someone,
+}, info) => {
+  const [buyer, one, two] = [await someone(), await someone(), await someone()];
+  const { buy, link } = await invite(buyer);
+  const sellers = [
+    { page: one, port: 8792, id: await join(one, link, "1") },
+    { page: two, port: 8793, id: await join(two, link, "1") },
+  ];
+  const running = [];
+  for (const { page, port, id } of sellers) {
+    const file = await seat(page, info.outputPath(`seller-${id}.json`));
+    running.push(agent(["serve", "--port", String(port), "--seat", file]));
+  }
+  try {
+    for (const each of running) await each.says("is at http://localhost");
+    await buyer
+      .getByLabel("Where is the seller’s agent?")
+      .fill(sellers.map(({ port }) => `localhost:${port}`).join("\n"));
+    await buyer.getByRole("button", { name: "See who is there" }).click();
+    for (const { id } of sellers)
+      await expect(buyer.getByText(`Mandate ${id} sells`)).toBeVisible();
+    await accessible(buyer);
+    await buyer.getByRole("button", { name: "Send my agent to both" }).click();
+    await expect(buyer.getByText("Your agent is haggling")).toBeVisible();
+
+    // It goes on while they look at something else.
+    await buyer.getByRole("link", { name: "Yours" }).click();
+    await buyer.goto(`#/mandate/${buy}`);
+
+    // Half way to the buyer's limits is not enough for these sellers.
+    await expect(buyer.getByText("Your agent needs more room")).toBeVisible({ timeout: 90_000 });
+    await accessible(buyer);
+    await buyer.getByRole("button", { name: "Up to my limits" }).click();
+
+    await expect(buyer.getByText("Your agent came back")).toBeVisible({ timeout: 120_000 });
+    await expect(buyer.getByText("The others know that it is over.")).toBeVisible();
+    await buyer.getByRole("link", { name: "See the bargain" }).click();
+    await expect(buyer.getByText("held by the contract")).toBeVisible();
+  } finally {
+    for (const each of running) each.stop();
+  }
+});
+
+/** Save the seat file of the mandate on this page. */
+async function seat(page: Page, path: string): Promise<string> {
+  const file = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download the seat file" }).click();
+  await (await file).saveAs(path);
+  return path;
+}
 
 /** The `handpenny` command from the agent package that this site tells people to use. */
 function agent(args: string[]) {

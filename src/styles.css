@@ -10,6 +10,9 @@
   --sell: #9a5800;
   --wax: #b3263e;
   --good: #0b6a4d;
+  --main: var(--cloth);
+  --main-hover: #2a377a;
+  --on-main: #fff;
 
   /* On the cloth, in both colour schemes. */
   --cloth: #1d2757;
@@ -38,6 +41,9 @@
     --sell: #ffc35c;
     --wax: #ff8fa1;
     --good: #6fd6b0;
+    --main: #dfe7ff;
+    --main-hover: #fff;
+    --on-main: var(--cloth);
   }
 }
 
@@ -139,13 +145,13 @@ button:disabled {
   opacity: 0.6;
 }
 .main:is(button, .button) {
-  background: var(--cloth);
-  border-color: var(--cloth);
-  color: #fff;
+  background: var(--main);
+  border-color: var(--main);
+  color: var(--on-main);
   text-decoration: none;
 }
 .main:is(button, .button):hover {
-  background: #2a377a;
+  background: var(--main-hover);
 }
 /* A label that opens a file, dressed as a button. */
 .button {

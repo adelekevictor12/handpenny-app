@@ -70,6 +70,9 @@ test("a buyer sends their agent from the site to two sellers at once", async ({
   someone,
 }, info) => {
   const [buyer, one, two] = [await someone(), await someone(), await someone()];
+  // On the live site the browser asks whether it may call agents on this computer.
+  if (info.project.use.baseURL?.startsWith("https:"))
+    await buyer.context().grantPermissions(["local-network-access"]);
   const { buy, link } = await invite(buyer);
   const sellers = [
     { page: one, port: 8792, id: await join(one, link, "1") },
@@ -99,6 +102,13 @@ test("a buyer sends their agent from the site to two sellers at once", async ({
     // Half way to the buyer's limits is not enough for these sellers.
     await expect(buyer.getByText("Your agent needs more room")).toBeVisible({ timeout: 90_000 });
     await accessible(buyer);
+
+    // Somebody who closes the tab now is asked first, and changes their mind.
+    const asked = buyer.waitForEvent("dialog");
+    await buyer.close({ runBeforeUnload: true });
+    const dialog = await asked;
+    expect(dialog.type()).toBe("beforeunload");
+    await dialog.dismiss();
     await buyer.getByRole("button", { name: "Up to my limits" }).click();
 
     await expect(buyer.getByText("Your agent came back")).toBeVisible({ timeout: 120_000 });

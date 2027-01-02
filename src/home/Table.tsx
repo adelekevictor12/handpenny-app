@@ -10,6 +10,7 @@ import {
 } from "../demo/state.ts";
 import { inWords, LIMIT_WORDS, plural, sayError, short, xlm } from "../lib/words.ts";
 import { Busy, OnChain, Trouble } from "../ui/bits.tsx";
+import { Said } from "../ui/Said.tsx";
 import { Hack } from "./Hack.tsx";
 import { Rail } from "./Rail.tsx";
 import { ready, SpeakerPicker } from "./Speaker.tsx";
@@ -19,6 +20,8 @@ const RAILS = [
   { field: "deposit", label: "Up front", step: 5, show: (v: number) => `${v}%` },
   { field: "days", label: "Delivery", step: 1, show: (v: number) => plural(v, "day") },
 ] as const;
+
+const WHO = { buy: "Your agent", sell: "The seller’s agent" } as const;
 
 const never = () => () => undefined;
 
@@ -136,23 +139,22 @@ function Stage({
   return (
     <div className="talk">
       {said.length === 0 && phase.at !== "failed" && <Setup at={phase.at} />}
-      <ol aria-live="polite" aria-label="What the agents say">
-        {said.map((line, i) => (
-          // Lines are only ever added at the end, so their place is a good key.
-          <li key={i} className={line.by}>
-            <b>{line.by === "buy" ? "Your agent" : "The seller’s agent"}</b>
-            <p>{line.text}</p>
-            {line.numbers && <small className="signed">signed: {inWords(line.numbers)}</small>}
-            {line.replaced && <small>The guard changed its words, because {line.replaced}.</small>}
-          </li>
-        ))}
+      <Said
+        lines={said.map(({ by, text, numbers, replaced }) => ({
+          by,
+          who: WHO[by],
+          text,
+          signed: numbers && inWords(numbers),
+          replaced,
+        }))}
+      >
         {speaking && said.length > 0 && !question && (
           <li className={`${speaking} typing`}>
-            <b>{speaking === "buy" ? "Your agent" : "The seller’s agent"}</b>
+            <b>{WHO[speaking]}</b>
             <Busy />
           </li>
         )}
-      </ol>
+      </Said>
       {question && <Ask question={question} table={table} />}
       {state.deal && <Struck state={state} table={table} again={again} />}
       {phase.at === "walked" && (

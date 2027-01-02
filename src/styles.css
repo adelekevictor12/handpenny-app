@@ -654,25 +654,24 @@ footer ul {
 .end {
   scroll-margin-bottom: 1.5rem;
 }
-.talk ol {
+.said,
+.setup {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   gap: 0.9rem;
 }
-.talk ol:empty {
+.said:empty {
   display: none;
 }
-.talk li {
+.said > li {
   max-width: 88%;
-}
-.talk ol:not(.setup) > li {
   --who: var(--buy);
   border-left: 4px solid var(--who);
   padding: 0.1rem 0 0.1rem 0.9rem;
 }
-.talk ol:not(.setup) > li.sell {
+.said > li.sell {
   --who: var(--sell);
   justify-self: end;
   border-left: 0;
@@ -680,12 +679,12 @@ footer ul {
   padding: 0.1rem 0.9rem 0.1rem 0;
   text-align: right;
 }
-.talk li b {
+.said b {
   color: var(--who);
   font-weight: 650;
   font-size: 0.9375rem;
 }
-.talk li small {
+.said small {
   display: block;
   color: var(--soft);
   margin-top: 0.15rem;
@@ -699,7 +698,6 @@ footer ul {
   padding-left: 2.2rem;
   position: relative;
   color: var(--soft);
-  max-width: none;
 }
 .setup li::before {
   content: "";
@@ -746,6 +744,26 @@ footer ul {
 }
 .card.ask {
   border-color: #fff;
+}
+/* On a page, a card is paper like everything else there. */
+.narrow .card {
+  background: var(--card);
+  border-color: var(--line);
+}
+/* The blue of the cloth is too pale for small letters on paper. */
+.narrow .said > li.buy {
+  --who: var(--link);
+}
+.narrow .card.ask {
+  border: 2px solid var(--buy);
+}
+.found {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
 }
 .money {
   display: grid;
@@ -1128,6 +1146,9 @@ section {
 .narrow h3 {
   font-size: 1.15rem;
 }
+.narrow form + h3 {
+  margin-top: 1rem;
+}
 .narrow .form {
   gap: 2.2rem;
 }
@@ -1307,7 +1328,7 @@ td:last-child {
     max-height: none;
     overflow: visible;
   }
-  .talk li {
+  .said > li {
     max-width: 94%;
   }
 }

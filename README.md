@@ -32,7 +32,8 @@ In the film an open model with 7 billion parameters does the talking, and every 
 |---|---|
 | **Try it** | You are the buyer. Slide three seals to your limits, send your agent in, and let it go further when it asks. Then steal its key and see how far you get. It takes about a minute and needs no wallet |
 | **Open a mandate** | Say what you want to buy or sell, seal your limits, and send somebody the link |
-| **Send an agent** | Download a seat file for [our agent](https://github.com/handpenny/handpenny-agent), or for your own assistant over MCP |
+| **Send your agent** | Enter the address of a seller's agent, or of several. Yours haggles with all of them at once from your browser, takes the best offer, and asks you when it is stuck |
+| **Run it elsewhere** | Download a seat file for [our agent](https://github.com/handpenny/handpenny-agent), or for your own assistant over MCP |
 | **Haggle by hand** | An offer is a signature, and a signature fits in a link. Sign one, or take the one you were sent |
 | **See a bargain through** | Deliver, pay, object, split the balance, or decide as the arbiter |
 | **Look around** | Every mandate and bargain there is, read straight from the contract |
@@ -54,7 +55,7 @@ flowchart LR
     ui <-- "links that carry<br>invitations and offers" --> other
 ```
 
-There is no server. The site is a folder of files on GitHub Pages, and the agent on the home page runs in your browser. So there is nobody who could read your limits, and nothing that could be switched off except the page itself.
+There is no server. The site is a folder of files on GitHub Pages, and your agent runs in your browser. So there is nobody who could read your limits, and nothing that could be switched off except the page itself.
 
 - **Limits and test keys stay in your browser.** You can save them to a file and put them back.
 - **Scripts come from the site and nowhere else.** A content security policy sees to that.

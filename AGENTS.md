@@ -21,14 +21,19 @@ src/demo/
   engine.ts                 runs four accounts, two mandates and two agents
   hack.ts                   signs a stolen offer and sends it to the contract
 src/pages/                  Open, Join, Mandate, Offer, Bargain, Chain, Yours
+  Send.tsx                  part of Mandate: send the agent out, watch it, answer it
   parts.tsx                 what several pages share
 src/lib/
   chain.ts                  the one Handpenny client, and hooks for loading and for buttons
   signers.ts                who signs for an owner: a test key or the Varial wallet
   store.ts                  what this browser keeps for an owner
+  errand.ts                 an agent that is out. It goes on while its owner looks at other pages
+  addresses.ts              reads the URLs of other agents that somebody typed
+  speaker.ts                makes the speaker that somebody picked: plain sentences or a model
   router.ts                 pages live after the #
   links.ts                  every address outside this app, in one place
   words.ts                  numbers, times and errors as text
+src/ui/                     small parts for the home page and the others, such as the lines of a talk
 src/styles.css              all styles. Custom properties at the top
 docs/                       the documentation. Plain Markdown, no VitePress or GitBook syntax
 gitbook-docs.yaml           tells GitBook to show docs/. It syncs with the branch gitbook, a copy of main

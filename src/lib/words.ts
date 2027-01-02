@@ -82,5 +82,6 @@ export function duration(seconds: number): string {
 /** One sentence for a person, from anything that was thrown. */
 export function sayError(error: unknown): string {
   const text = error instanceof Error ? error.message : String(error);
-  return text.charAt(0).toUpperCase() + text.slice(1);
+  // An address at the start stays as it is.
+  return /^https?:/.test(text) ? text : text.charAt(0).toUpperCase() + text.slice(1);
 }

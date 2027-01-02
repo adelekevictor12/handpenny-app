@@ -65,6 +65,7 @@ test("every unit of the price is somewhere, whatever becomes of a bargain", () =
 test("errors become one sentence, and long ids are cut in the middle", () => {
   expect(sayError(new Error("the wallet said no"))).toBe("The wallet said no");
   expect(sayError("odd")).toBe("Odd");
+  expect(sayError("https://a.example is shut")).toBe("https://a.example is shut");
   expect(short("CDPEZJVZRKU2SGKL453BIHTTKALULHL6")).toBe("CDPE…LHL6");
   expect(short("XLM")).toBe("XLM");
 });

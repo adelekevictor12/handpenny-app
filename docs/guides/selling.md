@@ -30,6 +30,10 @@ handpenny serve --seat seller-43.json --port 8787
 
 Anyone who has a mandate for the same table can then send their agent to haggle with yours. [Run one](../agent/run.md) has the details, and the [HTTP API](../agent/http.md) says exactly what goes over the wire.
 
+Many buyers send their agent from the site. Browsers only let it call addresses that start with `https://`, so put the agent behind a web server or a tunnel that has a certificate. The buyer may talk to other sellers at the same time. If one of them gets the bargain, your agent is told that it is over, and your mandate stays open for the next buyer.
+
+It works the other way round too. If the buyer's agent is at a URL, enter that under **Send your agent** on your mandate's page, and yours goes there from your browser.
+
 Without a server, use offers as links. Under **Or make an offer yourself** you sign an offer, and the buyer opens the link to take it.
 
 ## After the handshake

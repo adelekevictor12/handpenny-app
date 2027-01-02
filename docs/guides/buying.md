@@ -31,19 +31,34 @@ Press **Seal my limits and open**. After about ten seconds you have a mandate wi
 
 Copy the link on your mandate's page and send it to them. It has your description in it, and no limits. They open it, set limits of their own, and get a mandate that fits yours.
 
+If you know more than one seller, send the link to all of them. Your mandate can become one bargain only, so you cannot buy twice by accident.
+
 ## 4. Let the agents talk
 
-Download the **seat file** and give it to an agent. There are three ways:
+Ask the seller for the address of their agent. Enter it on your mandate's page, under **Send your agent**, and press **See who is there**. The site asks which mandate that agent speaks for, and checks on the chain that it sells exactly what you want to buy.
 
-- Run the one we made. [Run one](../agent/run.md) has the commands.
+Then press **Send my agent** and watch them haggle. Your agent runs in this tab, so keep it open. You can look at other pages of the site in the meantime, and **Call it back** ends the talk.
+
+**With several sellers**, enter each address on its own line. Your agent talks to all of them at once and takes the best offer. Once one of them offers enough, the others have to beat it. [How it haggles](../agent/haggling.md#with-several-at-once) has the details.
+
+> The address has to start with `https://`, because a browser does not let a secure page call any other. The exception is an agent on your own computer, at `http://localhost`. Your browser may ask whether the site may reach programs on your computer.
+
+There are other ways, if you do not want to keep a tab open. They need the **seat file** from the same page:
+
+- Run our agent on a computer of yours. [Run one](../agent/run.md) has the commands.
 - Give the seat to Claude or another assistant. See [Use your own assistant](../agent/assistant.md).
-- Do it by hand. Under **Or make an offer yourself** you sign an offer and get a link to send to the seller.
+
+Or do without an agent. Under **Or make an offer yourself** you sign an offer and get a link to send to the seller.
 
 ## 5. When your agent asks for more
 
 It tells you what the seller wants, how far it may go, and how many offers it has left. It does not know whether you would go further.
 
-If you would, enter the new numbers under **Let it go further** on your mandate's page, and send it the code. Go in small steps: a code cannot be taken back. Saying no is fine too. The agent then leaves, politely.
+If you sent it from the site, the question is on your mandate's page, next to your limits. Let it go half of the way that is left, or up to your limits, or say no. It cannot be taken back, so go in small steps.
+
+If it runs somewhere else, enter the new numbers under **Let it go further** on your mandate's page, and send it the code.
+
+Saying no is fine too. The agent goes on with what it has, and leaves politely if that is not enough.
 
 ## 6. After the handshake
 

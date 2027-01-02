@@ -29,3 +29,24 @@ function readAddress(text: string): string {
   }
   return `${url.origin}${url.pathname}`.replace(/\/+$/, "");
 }
+
+/** What browsers call the permission to reach programs on the same computer. The new name first. */
+const PERMISSIONS = ["loopback-network", "local-network-access"];
+
+/**
+ * Whether the browser may be what keeps this site from an agent on the same computer. It
+ * asks the visitor first, and a page only learns that the call failed. Browsers that do not
+ * know the permission give no hint.
+ */
+export async function keptFrom(
+  url: string,
+  page: string = location.hostname,
+  permissions: Pick<Permissions, "query"> = navigator.permissions,
+): Promise<boolean> {
+  if (HERE.test(page) || !HERE.test(new URL(url).hostname)) return false;
+  for (const name of PERMISSIONS) {
+    const found = await permissions.query({ name: name as PermissionName }).catch(() => undefined);
+    if (found) return found.state !== "granted";
+  }
+  return false;
+}

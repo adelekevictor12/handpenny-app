@@ -20,6 +20,7 @@ import {
   secretFromJson,
 } from "@handpenny/sdk";
 import { useSyncExternalStore } from "react";
+import { keptFrom } from "./addresses.ts";
 import { handpenny } from "./chain.ts";
 import { type KeptMandate, keepMandate, keptMandate } from "./store.ts";
 import { sayError } from "./words.ts";
@@ -86,6 +87,9 @@ addEventListener("beforeunload", (event) => {
   if ([...errands.values()].some(({ state }) => !state.end)) event.preventDefault();
 });
 
+const ALLOW =
+  "If an agent is running there, your browser may be keeping this site from it. Allow the site to reach this computer, and try again.";
+
 /** See who is at each address. Gives a talk, or the reason why there cannot be one. */
 export async function visit(
   mandate: Mandate,
@@ -94,10 +98,14 @@ export async function visit(
   const found = await Promise.allSettled(
     urls.map((url) => approach({ chain: handpenny, mine: mandate }, url)),
   );
+  const kept = await Promise.all(urls.map((url) => keptFrom(url)));
   const seen = new Set<number>();
   return found.map((answer, i) => {
     const url = urls[i] ?? "";
-    if (answer.status === "rejected") return { url, problem: clean(sayError(answer.reason)) };
+    if (answer.status === "rejected") {
+      const problem = clean(sayError(answer.reason));
+      return { url, problem: kept[i] ? `${problem}. ${ALLOW}` : problem };
+    }
     const { id } = answer.value.theirs;
     if (seen.has(id)) return { url, problem: `Mandate ${id} is in this list already` };
     seen.add(id);

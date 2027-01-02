@@ -41,7 +41,7 @@ Then press **Send my agent** and watch them haggle. Your agent runs in this tab,
 
 **With several sellers**, enter each address on its own line. Your agent talks to all of them at once and takes the best offer. Once one of them offers enough, the others have to beat it. [How it haggles](../agent/haggling.md#with-several-at-once) has the details.
 
-> The address has to start with `https://`, because a browser does not let a secure page call any other. The exception is an agent on your own computer, at `http://localhost`. Your browser may ask whether the site may reach programs on your computer.
+> The address has to start with `https://`, because a browser does not let a secure page call any other. The exception is an agent on your own computer, at `http://localhost`. Your browser asks once whether the site may reach programs on your computer. Allow it.
 
 There are other ways, if you do not want to keep a tab open. They need the **seat file** from the same page:
 
